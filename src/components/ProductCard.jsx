@@ -1,0 +1,56 @@
+import { Link } from "react-router-dom";
+import { useCart } from "../context/CartContext";
+
+export default function ProductCard({ product }) {
+  const { addToCart } = useCart();
+
+  return (
+    <div className="group flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white transition-all hover:-translate-y-0.5 hover:shadow-md">
+      <Link
+        to={`/product/${product.id}`}
+        className="relative flex h-56 items-center justify-center bg-white p-6"
+      >
+        <img
+          src={product.image}
+          alt={product.title}
+          className="max-h-44 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+          loading="lazy"
+        />
+        <span className="absolute top-3 left-3 rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium capitalize text-slate-600">
+          {product.category}
+        </span>
+      </Link>
+
+      <div className="flex flex-1 flex-col justify-between border-t border-slate-100 p-4">
+        <div>
+          <Link to={`/product/${product.id}`}>
+            <h3 className="line-clamp-2 text-sm font-semibold text-slate-800 transition-colors group-hover:text-indigo-600">
+              {product.title}
+            </h3>
+          </Link>
+
+          <div className="mt-2 flex items-center gap-1.5 text-xs text-slate-500">
+            <span className="text-amber-500">★</span>
+            <span className="font-medium text-slate-700">
+              {product.rating?.rate ?? "-"}
+            </span>
+            <span>({product.rating?.count ?? 0})</span>
+          </div>
+        </div>
+
+        <div className="mt-4 flex items-center justify-between gap-2">
+          <span className="text-lg font-bold text-slate-900">
+            ${product.price.toFixed(2)}
+          </span>
+          <button
+            type="button"
+            onClick={() => addToCart(product)}
+            className="cursor-pointer rounded-lg bg-indigo-600 px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-indigo-700 active:scale-95"
+          >
+            + Keranjang
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}

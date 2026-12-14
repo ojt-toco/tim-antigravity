@@ -1,0 +1,159 @@
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { useCart } from "../context/CartContext";
+
+export default function Cart() {
+  const { cart, updateQuantity, removeFromCart, clearCart, totalPrice } =
+    useCart();
+  const [checkedOut, setCheckedOut] = useState(false);
+
+  const handleCheckout = () => {
+    clearCart();
+    setCheckedOut(true);
+  };
+
+  if (checkedOut) {
+    return (
+      <main className="mx-auto max-w-3xl px-4 py-16 text-center sm:px-6">
+        <div className="rounded-2xl border border-emerald-200 bg-white p-10">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-100 text-2xl text-emerald-600">
+            ✓
+          </div>
+          <h1 className="mt-4 text-2xl font-bold text-slate-900">
+            Pesanan Berhasil!
+          </h1>
+          <p className="mt-2 text-sm text-slate-600">
+            Terima kasih telah berbelanja di TocoShop. Pesananmu sedang
+            diproses.
+          </p>
+          <Link
+            to="/"
+            className="mt-6 inline-block rounded-xl bg-indigo-600 px-6 py-3 text-sm font-semibold text-white hover:bg-indigo-700"
+          >
+            Lanjut Belanja
+          </Link>
+        </div>
+      </main>
+    );
+  }
+
+  if (cart.length === 0) {
+    return (
+      <main className="mx-auto max-w-3xl px-4 py-16 text-center sm:px-6">
+        <div className="rounded-2xl border border-slate-200 bg-white p-10">
+          <h1 className="text-xl font-bold text-slate-900">
+            Keranjang Belanja Kosong
+          </h1>
+          <p className="mt-2 text-sm text-slate-500">
+            Belum ada produk yang ditambahkan ke keranjangmu.
+          </p>
+          <Link
+            to="/"
+            className="mt-6 inline-block rounded-xl bg-indigo-600 px-6 py-3 text-sm font-semibold text-white hover:bg-indigo-700"
+          >
+            Mulai Belanja
+          </Link>
+        </div>
+      </main>
+    );
+  }
+
+  return (
+    <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
+      <h1 className="mb-6 text-2xl font-bold text-slate-900">
+        Keranjang Belanja
+      </h1>
+
+      <div className="grid gap-8 lg:grid-cols-3">
+        <div className="space-y-4 lg:col-span-2">
+          {cart.map((item) => (
+            <div
+              key={item.id}
+              className="flex flex-col gap-4 rounded-xl border border-slate-200 bg-white p-4 sm:flex-row sm:items-center"
+            >
+              <img
+                src={item.image}
+                alt={item.title}
+                className="h-20 w-20 shrink-0 object-contain"
+              />
+
+              <div className="flex-1">
+                <Link
+                  to={`/product/${item.id}`}
+                  className="line-clamp-1 font-semibold text-slate-800 hover:text-indigo-600"
+                >
+                  {item.title}
+                </Link>
+                <p className="mt-1 text-sm font-bold text-slate-900">
+                  ${item.price.toFixed(2)}
+                </p>
+              </div>
+
+              <div className="flex items-center justify-between gap-4 sm:justify-end">
+                <div className="flex items-center rounded-lg border border-slate-200">
+                  <button
+                    type="button"
+                    onClick={() => updateQuantity(item.id, item.quantity - 1)}
+                    className="cursor-pointer px-3 py-1.5 text-slate-600 hover:bg-slate-100"
+                  >
+                    -
+                  </button>
+                  <span className="min-w-8 text-center text-sm font-semibold">
+                    {item.quantity}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => updateQuantity(item.id, item.quantity + 1)}
+                    className="cursor-pointer px-3 py-1.5 text-slate-600 hover:bg-slate-100"
+                  >
+                    +
+                  </button>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => removeFromCart(item.id)}
+                  className="cursor-pointer text-xs font-medium text-red-600 hover:underline"
+                >
+                  Hapus
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <aside className="h-fit rounded-xl border border-slate-200 bg-white p-6">
+          <h2 className="text-lg font-bold text-slate-900">
+            Ringkasan Belanja
+          </h2>
+
+          <div className="mt-4 space-y-2 border-b border-slate-100 pb-4 text-sm text-slate-600">
+            <div className="flex justify-between">
+              <span>Subtotal</span>
+              <span className="font-semibold text-slate-900">
+                ${totalPrice.toFixed(2)}
+              </span>
+            </div>
+            <div className="flex justify-between">
+              <span>Ongkos Kirim</span>
+              <span className="font-semibold text-emerald-600">Gratis</span>
+            </div>
+          </div>
+
+          <div className="mt-4 flex justify-between text-base font-bold text-slate-900">
+            <span>Total</span>
+            <span>${totalPrice.toFixed(2)}</span>
+          </div>
+
+          <button
+            type="button"
+            onClick={handleCheckout}
+            className="mt-6 w-full cursor-pointer rounded-xl bg-indigo-600 py-3 text-sm font-semibold text-white transition hover:bg-indigo-700 active:scale-95"
+          >
+            Checkout Sekarang
+          </button>
+        </aside>
+      </div>
+    </main>
+  );
+}
