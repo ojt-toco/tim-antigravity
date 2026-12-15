@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const api = axios.create({
-  baseURL: "https://toco-2-server.ojttracker.workers.dev",
+  baseURL: "https://toco-2-server.ojttracker.workers.dev/api",
   timeout: 10000,
 });
 
