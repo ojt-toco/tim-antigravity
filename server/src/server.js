@@ -15,12 +15,26 @@ const { createHistoryRouter } = require("./routes/historyRoutes");
 
 let cachedSupabase = null;
 
+function readWorkerEnv() {
+  try {
+    const { env } = require("cloudflare:workers");
+    return env || {};
+  } catch {
+    return {};
+  }
+}
+
 function getSupabaseClient() {
   if (cachedSupabase) return cachedSupabase;
-  const supabaseUrl = process.env.SUPABASE_URL?.trim();
-  const supabaseKey =
-    process.env.SUPABASE_SERVICE_ROLE_KEY?.trim() ||
-    process.env.SUPABASE_ANON_KEY?.trim();
+  const workerEnv = readWorkerEnv();
+  const supabaseUrl = (process.env.SUPABASE_URL || workerEnv.SUPABASE_URL || "").trim();
+  const supabaseKey = (
+    process.env.SUPABASE_SERVICE_ROLE_KEY ||
+    workerEnv.SUPABASE_SERVICE_ROLE_KEY ||
+    process.env.SUPABASE_ANON_KEY ||
+    workerEnv.SUPABASE_ANON_KEY ||
+    ""
+  ).trim();
   if (!supabaseUrl || !supabaseKey) {
     return null;
   }
@@ -33,8 +47,37 @@ function getSupabaseClient() {
   return cachedSupabase;
 }
 
+const ALLOWED_ORIGINS = new Set([
+  "https://frontend-ags.ojttracker.workers.dev",
+  "http://localhost:5173",
+  "http://127.0.0.1:5173",
+]);
+
+function isAllowedOrigin(origin) {
+  if (!origin) return true;
+  if (ALLOWED_ORIGINS.has(origin)) return true;
+  if (/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(origin)) return true;
+  if (/^https:\/\/[a-z0-9-]+\.ojttracker\.workers\.dev$/i.test(origin)) {
+    return true;
+  }
+  const extra = (process.env.CORS_ORIGINS || "")
+    .split(",")
+    .map((item) => item.trim())
+    .filter(Boolean);
+  return extra.includes(origin);
+}
+
+const corsOptions = {
+  origin(origin, callback) {
+    return callback(null, isAllowedOrigin(origin));
+  },
+  methods: ["GET", "HEAD", "PUT", "PATCH", "POST", "DELETE", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization", "x-user-id"],
+  optionsSuccessStatus: 204,
+};
+
 const app = express();
-app.use(cors());
+app.use(cors(corsOptions));
 app.use(express.json());
 
 app.use("/api/products", productRoutes);
