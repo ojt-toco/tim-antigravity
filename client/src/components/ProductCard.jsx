@@ -2,16 +2,24 @@ import { Link } from "react-router-dom";
 import { FaBalanceScale } from "react-icons/fa";
 import { useCart } from "../context/CartContext";
 import { useCompare } from "../context/CompareContext";
+import { recordProductActivity } from "../services/historyService";
 
 export default function ProductCard({ product }) {
   const { addToCart } = useCart();
   const { isInCompare, toggleCompare } = useCompare();
   const compared = isInCompare(product.id);
 
+  const handleRecordView = () => {
+    recordProductActivity(product, "viewed", 1).catch((err) => {
+      console.error("Gagal mencatat riwayat dilihat:", err);
+    });
+  };
+
   return (
     <div className="group flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white transition-all hover:-translate-y-0.5 hover:shadow-md">
       <Link
         to={`/product/${product.id}`}
+        onClick={handleRecordView}
         className="relative flex h-56 items-center justify-center bg-white p-6"
       >
         <img
@@ -27,7 +35,7 @@ export default function ProductCard({ product }) {
 
       <div className="flex flex-1 flex-col justify-between border-t border-slate-100 p-4">
         <div>
-          <Link to={`/product/${product.id}`}>
+          <Link to={`/product/${product.id}`} onClick={handleRecordView}>
             <h3 className="line-clamp-2 text-sm font-semibold text-slate-800 transition-colors group-hover:text-indigo-600">
               {product.title}
             </h3>

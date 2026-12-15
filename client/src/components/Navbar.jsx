@@ -1,7 +1,7 @@
 import { Link, NavLink } from "react-router-dom";
 import { useCart } from "../context/CartContext";
 import { useCompare } from "../context/CompareContext";
-import { FaBalanceScale, FaShoppingCart } from "react-icons/fa";
+import { FaBalanceScale, FaHistory, FaShoppingCart } from "react-icons/fa";
 
 export default function Navbar() {
   const { totalItems } = useCart();
@@ -48,6 +48,20 @@ export default function Navbar() {
                 {compareItems.length}
               </span>
             )}
+          </NavLink>
+
+          <NavLink
+            to="/riwayat"
+            className={({ isActive }) =>
+              `relative flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm font-medium transition-colors ${
+                isActive
+                  ? "bg-indigo-50 text-indigo-600"
+                  : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+              }`
+            }
+          >
+            <FaHistory />
+            <span>Riwayat</span>
           </NavLink>
 
           <NavLink

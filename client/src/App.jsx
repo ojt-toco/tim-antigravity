@@ -6,6 +6,7 @@ import Home from "./pages/Home";
 import ProductDetail from "./pages/ProductDetail";
 import Cart from "./pages/Cart";
 import Compare from "./pages/Compare";
+import HistoryPage from "./pages/HistoryPage";
 
 function App() {
   return (
@@ -19,6 +20,7 @@ function App() {
               <Route path="/product/:id" element={<ProductDetail />} />
               <Route path="/cart" element={<Cart />} />
               <Route path="/compare" element={<Compare />} />
+              <Route path="/riwayat" element={<HistoryPage />} />
             </Routes>
           </div>
         </BrowserRouter>
