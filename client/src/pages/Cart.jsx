@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useCart } from "../context/CartContext";
+import { recordProductActivity } from "../services/historyService";
 
 export default function Cart() {
   const { cart, updateQuantity, removeFromCart, clearCart, totalPrice } =
@@ -8,8 +9,19 @@ export default function Cart() {
   const [checkedOut, setCheckedOut] = useState(false);
 
   const handleCheckout = () => {
+    const purchasedItems = [...cart];
     clearCart();
     setCheckedOut(true);
+
+    if (purchasedItems.length > 0) {
+      Promise.allSettled(
+        purchasedItems.map((item) =>
+          recordProductActivity(item, "purchased", item.quantity || 1)
+        )
+      ).catch((err) => {
+        console.error("Gagal mencatat riwayat pembelian:", err);
+      });
+    }
   };
 
   if (checkedOut) {
