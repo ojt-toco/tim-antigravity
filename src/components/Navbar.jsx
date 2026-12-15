@@ -1,9 +1,11 @@
 import { Link, NavLink } from "react-router-dom";
 import { useCart } from "../context/CartContext";
-import { FaShoppingCart } from "react-icons/fa";
+import { useCompare } from "../context/CompareContext";
+import { FaBalanceScale, FaShoppingCart } from "react-icons/fa";
 
 export default function Navbar() {
   const { totalItems } = useCart();
+  const { compareItems } = useCompare();
 
   return (
     <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/90 backdrop-blur">
@@ -27,6 +29,25 @@ export default function Navbar() {
             }
           >
             Produk
+          </NavLink>
+
+          <NavLink
+            to="/compare"
+            className={({ isActive }) =>
+              `relative flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm font-medium transition-colors ${
+                isActive
+                  ? "bg-indigo-50 text-indigo-600"
+                  : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+              }`
+            }
+          >
+            <FaBalanceScale />
+            <span>Bandingkan</span>
+            {compareItems.length > 0 && (
+              <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-indigo-600 px-1.5 text-xs font-semibold text-white">
+                {compareItems.length}
+              </span>
+            )}
           </NavLink>
 
           <NavLink

@@ -1,0 +1,202 @@
+import { Link } from "react-router-dom";
+import { FaBalanceScale, FaTimes, FaTrash } from "react-icons/fa";
+import { useCompare } from "../context/CompareContext";
+import { useCart } from "../context/CartContext";
+
+export default function Compare() {
+  const { compareItems, removeFromCompare, clearCompare } = useCompare();
+  const { addToCart } = useCart();
+
+  if (compareItems.length === 0) {
+    return (
+      <main className="mx-auto max-w-6xl px-4 py-16 text-center sm:px-6">
+        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-indigo-50 text-2xl text-indigo-600">
+          <FaBalanceScale />
+        </div>
+        <h1 className="mt-4 text-2xl font-bold text-slate-900">
+          Belum Ada Produk untuk Dibandingkan
+        </h1>
+        <p className="mt-2 text-sm text-slate-600">
+          Pilih minimal 2 produk dari halaman utama untuk membandingkan harga,
+          rating, dan detailnya secara berdampingan.
+        </p>
+        <Link
+          to="/"
+          className="mt-6 inline-block rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-indigo-700"
+        >
+          Jelajahi Produk
+        </Link>
+      </main>
+    );
+  }
+
+  const lowestPrice = Math.min(...compareItems.map((item) => item.price));
+  const highestRating = Math.max(
+    ...compareItems.map((item) => item.rating?.rate ?? 0)
+  );
+
+  return (
+    <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-bold text-slate-900">
+            Bandingkan Produk
+          </h1>
+          <p className="mt-1 text-sm text-slate-600">
+            Menampilkan {compareItems.length} produk (maksimal 4 produk)
+          </p>
+        </div>
+
+        <button
+          type="button"
+          onClick={clearCompare}
+          className="flex cursor-pointer items-center gap-2 rounded-lg border border-red-200 bg-white px-3.5 py-2 text-xs font-semibold text-red-600 transition-colors hover:bg-red-50"
+        >
+          <FaTrash />
+          Hapus Semua
+        </button>
+      </div>
+
+      <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm">
+        <table className="w-full min-w-[640px] border-collapse text-left text-sm">
+          <thead>
+            <tr className="border-b border-slate-200 bg-slate-50/60">
+              <th className="w-40 p-4 font-semibold text-slate-700">Produk</th>
+              {compareItems.map((product) => (
+                <th key={product.id} className="min-w-[200px] p-4 align-top">
+                  <div className="relative flex flex-col items-center rounded-lg border border-slate-100 bg-white p-4">
+                    <button
+                      type="button"
+                      onClick={() => removeFromCompare(product.id)}
+                      title="Hapus dari perbandingan"
+                      className="absolute top-2 right-2 cursor-pointer rounded-full p-1.5 text-slate-400 transition-colors hover:bg-slate-100 hover:text-red-600"
+                    >
+                      <FaTimes />
+                    </button>
+                    <Link
+                      to={`/product/${product.id}`}
+                      className="flex h-32 items-center justify-center"
+                    >
+                      <img
+                        src={product.image}
+                        alt={product.title}
+                        className="max-h-28 w-auto object-contain"
+                      />
+                    </Link>
+                    <Link
+                      to={`/product/${product.id}`}
+                      className="mt-3 line-clamp-2 text-center text-sm font-semibold text-slate-800 hover:text-indigo-600"
+                    >
+                      {product.title}
+                    </Link>
+                  </div>
+                </th>
+              ))}
+            </tr>
+          </thead>
+
+          <tbody className="divide-y divide-slate-200">
+            <tr>
+              <td className="bg-slate-50/40 p-4 font-medium text-slate-700">
+                Harga
+              </td>
+              {compareItems.map((product) => {
+                const isBestPrice =
+                  compareItems.length > 1 && product.price === lowestPrice;
+                return (
+                  <td key={product.id} className="p-4">
+                    <span
+                      className={`text-base font-bold ${
+                        isBestPrice ? "text-emerald-600" : "text-slate-900"
+                      }`}
+                    >
+                      ${product.price.toFixed(2)}
+                    </span>
+                    {isBestPrice && (
+                      <span className="ml-2 inline-block rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-semibold text-emerald-700">
+                        Termurah
+                      </span>
+                    )}
+                  </td>
+                );
+              })}
+            </tr>
+
+            <tr>
+              <td className="bg-slate-50/40 p-4 font-medium text-slate-700">
+                Kategori
+              </td>
+              {compareItems.map((product) => (
+                <td key={product.id} className="p-4 capitalize text-slate-600">
+                  <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700">
+                    {product.category}
+                  </span>
+                </td>
+              ))}
+            </tr>
+
+            <tr>
+              <td className="bg-slate-50/40 p-4 font-medium text-slate-700">
+                Rating
+              </td>
+              {compareItems.map((product) => {
+                const rate = product.rating?.rate ?? 0;
+                const isBestRating =
+                  compareItems.length > 1 && rate === highestRating && rate > 0;
+                return (
+                  <td key={product.id} className="p-4">
+                    <div className="flex items-center gap-1.5">
+                      <span className="text-amber-500">★</span>
+                      <span className="font-semibold text-slate-800">
+                        {product.rating?.rate ?? "-"}
+                      </span>
+                      <span className="text-xs text-slate-500">
+                        ({product.rating?.count ?? 0} ulasan)
+                      </span>
+                      {isBestRating && (
+                        <span className="ml-1 rounded-full bg-amber-50 px-2 py-0.5 text-xs font-semibold text-amber-700">
+                          Tertinggi
+                        </span>
+                      )}
+                    </div>
+                  </td>
+                );
+              })}
+            </tr>
+
+            <tr>
+              <td className="bg-slate-50/40 p-4 align-top font-medium text-slate-700">
+                Deskripsi
+              </td>
+              {compareItems.map((product) => (
+                <td
+                  key={product.id}
+                  className="p-4 align-top text-xs leading-relaxed text-slate-600"
+                >
+                  {product.description}
+                </td>
+              ))}
+            </tr>
+
+            <tr>
+              <td className="bg-slate-50/40 p-4 font-medium text-slate-700">
+                Aksi
+              </td>
+              {compareItems.map((product) => (
+                <td key={product.id} className="p-4">
+                  <button
+                    type="button"
+                    onClick={() => addToCart(product)}
+                    className="w-full cursor-pointer rounded-lg bg-indigo-600 px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-indigo-700 active:scale-95"
+                  >
+                    + Keranjang
+                  </button>
+                </td>
+              ))}
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  );
+}

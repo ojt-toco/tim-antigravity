@@ -71,7 +71,7 @@ export default function Home() {
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-      <section className="mb-8 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 p-6 text-white sm:p-8">
+      <section className="mb-8 rounded-2xl bg-yellow-400 p-6 text-black sm:p-8">
         <h1 className="text-2xl font-bold sm:text-3xl">
           Temukan Produk Favoritmu
         </h1>
