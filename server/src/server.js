@@ -12,6 +12,7 @@ const express = require("express");
 const { createClient } = require("@supabase/supabase-js");
 const productRoutes = require("./routes/fakeStoreRoutes");
 const { createHistoryRouter } = require("./routes/historyRoutes");
+const { createCompareRouter } = require("./routes/compareRoutes");
 
 let cachedSupabase = null;
 
@@ -22,6 +23,10 @@ function readWorkerEnv() {
   } catch {
     return {};
   }
+}
+
+function getGeminiKey() {
+  return (process.env.GEMINI_API_KEY || readWorkerEnv().GEMINI_API_KEY || "").trim();
 }
 
 function getSupabaseClient() {
@@ -82,7 +87,7 @@ app.use(express.json());
 
 app.use("/api/products", productRoutes);
 app.use("/api/history", createHistoryRouter(getSupabaseClient));
-
+app.use("/api/compare", createCompareRouter(getGeminiKey));
 app.use((err, req, res, next) => {
   console.error(err);
   res

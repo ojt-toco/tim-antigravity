@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { FaBalanceScale, FaTimes, FaTrash } from "react-icons/fa";
 import { useCompare } from "../context/CompareContext";
 import { useCart } from "../context/CartContext";
+import AiCompare from "../components/AiCompare";
 
 export default function Compare() {
   const { compareItems, removeFromCompare, clearCompare } = useCompare();
@@ -197,6 +198,12 @@ export default function Compare() {
           </tbody>
         </table>
       </div>
+      {compareItems.length >= 2 && (
+        <AiCompare
+          key={compareItems.map((p) => p.id).join("-")}
+          items={compareItems}
+        />
+      )}
     </main>
   );
 }
