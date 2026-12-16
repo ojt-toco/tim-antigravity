@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { FaBalanceScale } from "react-icons/fa";
+import { FaArrowDown, FaBalanceScale } from "react-icons/fa";
 import { useCart } from "../context/CartContext";
 import { useCompare } from "../context/CompareContext";
 import { recordProductActivity } from "../services/historyService";
@@ -31,6 +31,12 @@ export default function ProductCard({ product }) {
         <span className="absolute top-3 left-3 rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium capitalize text-slate-600">
           {product.category}
         </span>
+        {product.hasPriceDrop && (
+          <span className="absolute top-3 right-3 inline-flex items-center gap-1 rounded-full bg-rose-600 px-2.5 py-0.5 text-xs font-bold text-white shadow-xs">
+            <FaArrowDown className="text-[10px]" />
+            {product.priceDropPercent}%
+          </span>
+        )}
       </Link>
 
       <div className="flex flex-1 flex-col justify-between border-t border-slate-100 p-4">
@@ -51,9 +57,22 @@ export default function ProductCard({ product }) {
         </div>
 
         <div className="mt-4 flex items-center justify-between gap-2">
-          <span className="text-lg font-bold text-slate-900">
-            ${product.price.toFixed(2)}
-          </span>
+          <div className="flex flex-col">
+            {product.hasPriceDrop && product.originalPrice ? (
+              <div className="flex flex-wrap items-baseline gap-1.5">
+                <span className="text-lg font-bold text-rose-600">
+                  ${product.price.toFixed(2)}
+                </span>
+                <span className="text-xs text-slate-400 line-through">
+                  ${product.originalPrice.toFixed(2)}
+                </span>
+              </div>
+            ) : (
+              <span className="text-lg font-bold text-slate-900">
+                ${product.price.toFixed(2)}
+              </span>
+            )}
+          </div>
           <div className="flex items-center gap-1.5">
             <button
               type="button"
