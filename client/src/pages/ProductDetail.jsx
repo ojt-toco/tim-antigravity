@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
+import { FaArrowDown } from "react-icons/fa";
 import { getProductById } from "../services/api";
+import { enrichProductWithPriceDrop } from "../services/priceDropService";
 import { useCart } from "../context/CartContext";
 
 export default function ProductDetail() {
@@ -21,7 +23,7 @@ export default function ProductDetail() {
         setError("");
         const data = await getProductById(id);
         if (!active) return;
-        setProduct(data);
+        setProduct(enrichProductWithPriceDrop(data));
       } catch (err) {
         if (!active) return;
         setError("Produk tidak ditemukan atau gagal dimuat.");
@@ -103,9 +105,24 @@ export default function ProductDetail() {
               <span>({product.rating?.count ?? 0} ulasan)</span>
             </div>
 
-            <p className="mt-5 text-3xl font-bold text-slate-900">
-              ${product.price.toFixed(2)}
-            </p>
+            {product.hasPriceDrop && product.originalPrice ? (
+              <div className="mt-5 flex flex-wrap items-center gap-3">
+                <span className="text-3xl font-bold text-rose-600">
+                  ${product.price.toFixed(2)}
+                </span>
+                <span className="text-lg text-slate-400 line-through">
+                  ${product.originalPrice.toFixed(2)}
+                </span>
+                <span className="inline-flex items-center gap-1 rounded-full bg-rose-100 px-3 py-1 text-xs font-bold text-rose-700">
+                  <FaArrowDown className="text-[10px]" />
+                  Turun {product.priceDropPercent}%
+                </span>
+              </div>
+            ) : (
+              <p className="mt-5 text-3xl font-bold text-slate-900">
+                ${product.price.toFixed(2)}
+              </p>
+            )}
 
             <p className="mt-4 text-sm leading-relaxed text-slate-600">
               {product.description}

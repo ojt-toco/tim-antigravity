@@ -1,5 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
 import { getCategories, getProducts } from "../services/api";
+import {
+  enrichProductsWithPriceDrops,
+  sortPriceDropsFirst,
+} from "../services/priceDropService";
+import PriceDropAlert from "../components/PriceDropAlert";
 import ProductCard from "../components/ProductCard";
 
 export default function Home() {
@@ -23,7 +28,7 @@ export default function Home() {
           getCategories(),
         ]);
         if (!active) return;
-        setProducts(productsData);
+        setProducts(enrichProductsWithPriceDrops(productsData));
         setCategories(categoriesData);
       } catch (err) {
         if (!active) return;
@@ -39,6 +44,11 @@ export default function Home() {
       active = false;
     };
   }, []);
+
+  const priceDropProducts = useMemo(
+    () => sortPriceDropsFirst(products.filter((p) => p.hasPriceDrop)),
+    [products]
+  );
 
   const filteredProducts = useMemo(() => {
     let result = products;
@@ -64,6 +74,8 @@ export default function Home() {
       result = [...result].sort(
         (a, b) => (b.rating?.rate ?? 0) - (a.rating?.rate ?? 0)
       );
+    } else {
+      result = sortPriceDropsFirst(result);
     }
 
     return result;
@@ -71,6 +83,8 @@ export default function Home() {
 
   return (
     <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+      {!loading && <PriceDropAlert products={priceDropProducts} />}
+
       <section className="mb-8 rounded-2xl bg-yellow-400 p-6 text-black sm:p-8">
         <h1 className="text-2xl font-bold sm:text-3xl">
           Temukan Produk Favoritmu
