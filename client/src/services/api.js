@@ -1,7 +1,13 @@
 import axios from "axios";
 
+const PROD_FALLBACK_API_URL = "https://toco-2-server.ojttracker.workers.dev/api";
+
+const API_BASE_URL = (
+  import.meta.env.VITE_API_URL?.trim() || PROD_FALLBACK_API_URL
+).replace(/\/+$/, "");
+
 const api = axios.create({
-  baseURL: "https://toco-2-server.ojttracker.workers.dev/api",
+  baseURL: API_BASE_URL,
   timeout: 10000,
 });
 
