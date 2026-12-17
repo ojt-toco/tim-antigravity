@@ -90,6 +90,7 @@ app.use("/api/products", productRoutes);
 app.use("/api/history", createHistoryRouter(getSupabaseClient));
 app.use("/api/wanted-posts", createWantedRouter(getSupabaseClient));
 app.use("/api/compare", createCompareRouter(getGeminiKey));
+app.use("/api/paket", require("./routes/paketRoutes"));
 
 app.use((err, req, res, next) => {
   console.error(err);
