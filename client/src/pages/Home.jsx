@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { FaSearch, FaTimes } from "react-icons/fa";
 import { getCategories, getProducts } from "../services/api";
 import {
   enrichProductsWithPriceDrops,
@@ -11,6 +12,7 @@ export default function Home() {
   const [products, setProducts] = useState([]);
   const [categories, setCategories] = useState([]);
   const [selectedCategory, setSelectedCategory] = useState("all");
+  const [onlyPriceDrops, setOnlyPriceDrops] = useState(false);
   const [search, setSearch] = useState("");
   const [sortBy, setSortBy] = useState("default");
   const [loading, setLoading] = useState(true);
@@ -53,6 +55,10 @@ export default function Home() {
   const filteredProducts = useMemo(() => {
     let result = products;
 
+    if (onlyPriceDrops) {
+      result = result.filter((p) => p.hasPriceDrop);
+    }
+
     if (selectedCategory !== "all") {
       result = result.filter((p) => p.category === selectedCategory);
     }
@@ -79,66 +85,125 @@ export default function Home() {
     }
 
     return result;
-  }, [products, selectedCategory, search, sortBy]);
+  }, [products, selectedCategory, onlyPriceDrops, search, sortBy]);
+
+  const hasActiveFilters =
+    selectedCategory !== "all" || onlyPriceDrops || search.trim() !== "";
+
+  const resetFilters = () => {
+    setSelectedCategory("all");
+    setOnlyPriceDrops(false);
+    setSearch("");
+    setSortBy("default");
+  };
 
   return (
-    <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+    <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
       {!loading && <PriceDropAlert products={priceDropProducts} />}
 
-      <section className="mb-8 rounded-2xl bg-yellow-400 p-6 text-black sm:p-8">
-        <h1 className="text-2xl font-bold sm:text-3xl">
-          Temukan Produk Favoritmu
-        </h1>
-        <p className="mt-1.5 text-sm text-indigo-100 sm:text-base">
-          Koleksi lengkap fashion, elektronik, dan aksesoris dengan harga
-          terbaik.
-        </p>
+      <section className="mb-6 flex flex-col justify-between gap-4 rounded-2xl border border-zinc-200/80 bg-zinc-900 px-6 py-7 text-white sm:flex-row sm:items-end sm:px-8">
+        <div>
+          <p className="text-xs font-semibold tracking-wider text-zinc-400 uppercase">
+            Katalog Pilihan
+          </p>
+          <h1 className="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">
+            Temukan Produk Favoritmu
+          </h1>
+          <p className="mt-1.5 max-w-xl text-sm text-zinc-300">
+            Koleksi fashion, elektronik, dan aksesoris dengan pemantauan harga
+            harian.
+          </p>
+        </div>
+
+        {!loading && (
+          <div className="flex items-center gap-4 text-xs text-zinc-300 tabular-nums">
+            <div>
+              <span className="block text-lg font-bold text-white">
+                {products.length}
+              </span>
+              Total Produk
+            </div>
+            <div className="h-8 w-px bg-zinc-700" />
+            <div>
+              <span className="block text-lg font-bold text-rose-400">
+                {priceDropProducts.length}
+              </span>
+              Turun Harga
+            </div>
+          </div>
+        )}
       </section>
 
-      <section className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <section className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="relative flex-1 sm:max-w-sm">
+          <FaSearch className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-xs text-zinc-400" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Cari produk..."
-            className="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-800 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+            placeholder="Cari produk atau kategori..."
+            className="w-full rounded-xl border border-zinc-200 bg-white py-2.5 pr-9 pl-9 text-sm text-zinc-800 outline-none transition focus:border-zinc-900 focus:ring-2 focus:ring-zinc-900/10"
           />
+          {search && (
+            <button
+              type="button"
+              onClick={() => setSearch("")}
+              aria-label="Hapus pencarian"
+              className="absolute top-1/2 right-2.5 -translate-y-1/2 cursor-pointer rounded-full p-1 text-zinc-400 hover:bg-zinc-100 hover:text-zinc-700"
+            >
+              <FaTimes className="text-xs" />
+            </button>
+          )}
         </div>
 
         <select
           value={sortBy}
           onChange={(e) => setSortBy(e.target.value)}
-          className="rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-700 outline-none focus:border-indigo-500"
+          className="rounded-xl border border-zinc-200 bg-white px-3.5 py-2.5 text-sm font-medium text-zinc-700 outline-none focus:border-zinc-900"
         >
-          <option value="default">Urutkan: Default</option>
+          <option value="default">Urutkan: Default (Diskon di Atas)</option>
           <option value="price-asc">Harga: Termurah</option>
           <option value="price-desc">Harga: Termahal</option>
           <option value="rating">Rating Tertinggi</option>
         </select>
       </section>
 
-      <section className="mb-6 flex flex-wrap gap-2">
+      <section className="mb-6 flex flex-wrap items-center gap-2">
         <button
           type="button"
           onClick={() => setSelectedCategory("all")}
-          className={`cursor-pointer rounded-full px-4 py-1.5 text-xs font-semibold capitalize transition ${
-            selectedCategory === "all"
-              ? "bg-indigo-600 text-white"
-              : "bg-white text-slate-600 ring-1 ring-slate-200 hover:bg-slate-50"
+          className={`cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-semibold capitalize transition ${
+            selectedCategory === "all" && !onlyPriceDrops
+              ? "bg-zinc-900 text-white"
+              : "bg-white text-zinc-600 ring-1 ring-zinc-200 hover:bg-zinc-50"
           }`}
         >
           Semua
         </button>
+
+        {priceDropProducts.length > 0 && (
+          <button
+            type="button"
+            onClick={() => setOnlyPriceDrops((prev) => !prev)}
+            className={`cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
+              onlyPriceDrops
+                ? "bg-rose-600 text-white"
+                : "bg-rose-50 text-rose-700 ring-1 ring-rose-200 hover:bg-rose-100"
+            }`}
+          >
+            Turun Harga ({priceDropProducts.length})
+          </button>
+        )}
+
         {categories.map((cat) => (
           <button
             key={cat}
             type="button"
             onClick={() => setSelectedCategory(cat)}
-            className={`cursor-pointer rounded-full px-4 py-1.5 text-xs font-semibold capitalize transition ${
+            className={`cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-semibold capitalize transition ${
               selectedCategory === cat
-                ? "bg-indigo-600 text-white"
-                : "bg-white text-slate-600 ring-1 ring-slate-200 hover:bg-slate-50"
+                ? "bg-zinc-900 text-white"
+                : "bg-white text-zinc-600 ring-1 ring-zinc-200 hover:bg-zinc-50"
             }`}
           >
             {cat}
@@ -147,33 +212,42 @@ export default function Home() {
       </section>
 
       {error && (
-        <div className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+        <div className="rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-700">
           {error}
         </div>
       )}
 
       {loading ? (
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {Array.from({ length: 8 }).map((_, idx) => (
             <div
               key={idx}
-              className="h-80 animate-pulse rounded-xl border border-slate-200 bg-white p-4"
+              className="h-80 animate-pulse rounded-xl border border-zinc-200 bg-white p-4"
             >
-              <div className="h-44 rounded-lg bg-slate-200" />
-              <div className="mt-4 h-4 w-3/4 rounded bg-slate-200" />
-              <div className="mt-2 h-4 w-1/2 rounded bg-slate-200" />
-              <div className="mt-6 h-8 rounded bg-slate-200" />
+              <div className="h-44 rounded-lg bg-zinc-200" />
+              <div className="mt-4 h-4 w-3/4 rounded bg-zinc-200" />
+              <div className="mt-2 h-4 w-1/2 rounded bg-zinc-200" />
+              <div className="mt-6 h-8 rounded bg-zinc-200" />
             </div>
           ))}
         </div>
       ) : filteredProducts.length === 0 ? (
-        <div className="rounded-xl border border-slate-200 bg-white py-16 text-center">
-          <p className="text-slate-500">
-            Tidak ada produk yang cocok dengan pencarianmu.
+        <div className="rounded-2xl border border-zinc-200 bg-white py-14 text-center">
+          <p className="text-sm font-medium text-zinc-600">
+            Tidak ada produk yang cocok dengan filter saat ini.
           </p>
+          {hasActiveFilters && (
+            <button
+              type="button"
+              onClick={resetFilters}
+              className="mt-3 cursor-pointer rounded-lg bg-zinc-900 px-4 py-2 text-xs font-semibold text-white transition hover:bg-zinc-800"
+            >
+              Reset Filter
+            </button>
+          )}
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {filteredProducts.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}

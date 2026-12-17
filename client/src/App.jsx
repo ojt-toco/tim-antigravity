@@ -15,7 +15,7 @@ function App() {
     <CartProvider>
       <CompareProvider>
         <BrowserRouter>
-          <div className="min-h-screen bg-slate-50 text-slate-900">
+          <div className="min-h-screen bg-[#FAFAF9] text-zinc-900">
             <Navbar />
             <Routes>
               <Route path="/" element={<Home />} />
