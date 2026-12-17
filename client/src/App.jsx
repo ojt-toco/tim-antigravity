@@ -13,6 +13,7 @@ import PapanDicariPage from "./pages/PapanDicariPage";
 import WantedDetailPage from "./pages/WantedDetailPage";
 import AuthPage from "./pages/AuthPage";
 import AccountPage from "./pages/AccountPage";
+import Paket from "./pages/Paket";
 
 function App() {
   return (
@@ -25,6 +26,7 @@ function App() {
                 <Navbar />
                 <Routes>
                   <Route path="/" element={<Home />} />
+                  <Route path="/paket" element={<Paket />} />
                   <Route path="/product/:id" element={<ProductDetail />} />
                   <Route path="/cart" element={<Cart />} />
                   <Route path="/compare" element={<Compare />} />

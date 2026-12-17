@@ -11,6 +11,7 @@ import {
   FaSignInAlt,
   FaSignOutAlt,
   FaUserCircle,
+  FaWallet,
 } from "react-icons/fa";
 
 export default function Navbar() {
@@ -58,6 +59,11 @@ export default function Navbar() {
                 {compareItems.length}
               </span>
             )}
+          </NavLink>
+
+          <NavLink to="/paket" aria-label="Paket Budget" className={navLinkClass}>
+            <FaWallet className="text-xs" />
+            <span className="hidden sm:inline">Paket Budget</span>
           </NavLink>
 
           <NavLink to="/papan-dicari" className={navLinkClass}>
