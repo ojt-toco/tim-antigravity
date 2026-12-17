@@ -1,8 +1,7 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import {
   FaBullhorn,
-  FaCheckCircle,
   FaCommentDots,
   FaMapMarkerAlt,
   FaPlus,
@@ -11,16 +10,16 @@ import {
   FaTrash,
   FaUser,
 } from "react-icons/fa";
+import ConfirmModal from "../components/ConfirmModal";
+import { useAuth } from "../context/AuthContext";
+import { useToast } from "../context/ToastContext";
 import { getCategories } from "../services/api";
 import {
   createWantedPost,
   deleteWantedPost,
   formatRupiah,
-  getCurrentUser,
   getWantedPosts,
-  GUEST_PRESETS,
   parseBudgetNumber,
-  setGuestIdentity,
 } from "../services/wantedService";
 
 const STATUS_OPTIONS = [
@@ -52,7 +51,10 @@ function formatDate(isoString) {
 }
 
 export default function PapanDicariPage() {
-  const [currentUser, setCurrentUser] = useState(() => getCurrentUser());
+  const { user, isAuthenticated } = useAuth();
+  const { showToast } = useToast();
+  const navigate = useNavigate();
+
   const [posts, setPosts] = useState([]);
   const [categories, setCategories] = useState(FALLBACK_CATEGORIES);
   const [searchQuery, setSearchQuery] = useState("");
@@ -60,11 +62,11 @@ export default function PapanDicariPage() {
   const [selectedStatus, setSelectedStatus] = useState("all");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const [notification, setNotification] = useState("");
   const [refreshTick, setRefreshTick] = useState(0);
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [confirmDeletePost, setConfirmDeletePost] = useState(null);
   const [deletingPostId, setDeletingPostId] = useState(null);
   const [formError, setFormError] = useState("");
   const [form, setForm] = useState({
@@ -128,18 +130,16 @@ export default function PapanDicariPage() {
     };
   }, [selectedCategory, selectedStatus, searchQuery, refreshTick]);
 
-  useEffect(() => {
-    if (!notification) return undefined;
-    const timer = setTimeout(() => setNotification(""), 4000);
-    return () => clearTimeout(timer);
-  }, [notification]);
-
-  const handleSwitchPreset = (preset) => {
-    const updated = setGuestIdentity(preset);
-    setCurrentUser(updated);
-  };
-
   const handleOpenModal = () => {
+    if (!isAuthenticated) {
+      showToast(
+        "Silakan masuk terlebih dahulu untuk memasang info barang dicari.",
+        "info"
+      );
+      navigate("/login?redirect=/papan-dicari");
+      return;
+    }
+
     setFormError("");
     setForm({
       title: "",
@@ -160,7 +160,13 @@ export default function PapanDicariPage() {
     const location = form.location.trim();
     const maxBudget = parseBudgetNumber(form.max_budget);
 
-    if (!title || !category || !location || !Number.isFinite(maxBudget) || maxBudget <= 0) {
+    if (
+      !title ||
+      !category ||
+      !location ||
+      !Number.isFinite(maxBudget) ||
+      maxBudget <= 0
+    ) {
       setFormError(
         "Lengkapi judul barang, kategori, bujet maksimal (> 0), dan lokasi."
       );
@@ -176,39 +182,38 @@ export default function PapanDicariPage() {
         max_budget: maxBudget,
         location,
         description: form.description.trim(),
-        author_name: currentUser.name,
       });
       setIsModalOpen(false);
-      setNotification(`Permintaan "${title}" berhasil dipublikasikan.`);
+      showToast(`Permintaan "${title}" berhasil dipublikasikan.`, "success");
       setRefreshTick((t) => t + 1);
     } catch (err) {
       console.error("Gagal membuat permintaan:", err);
-      setFormError(
-        err?.response?.data?.error || "Gagal menyimpan info barang dicari."
-      );
+      const msg =
+        err?.response?.data?.error || "Gagal menyimpan info barang dicari.";
+      setFormError(msg);
+      showToast(msg, "error");
     } finally {
       setSubmitting(false);
     }
   };
 
-  const handleDeletePost = async (post) => {
-    if (deletingPostId !== null) return;
-    const confirmed = window.confirm(
-      `Yakin ingin menghapus postingan "${post.title}"?`
-    );
-    if (!confirmed) return;
+  const handleConfirmDelete = async () => {
+    if (!confirmDeletePost || deletingPostId !== null) return;
+    const post = confirmDeletePost;
 
     setDeletingPostId(post.id);
     setError("");
     try {
-      await deleteWantedPost(post.id, currentUser.id);
+      await deleteWantedPost(post.id);
       setPosts((prev) => prev.filter((item) => item.id !== post.id));
-      setNotification(`Postingan "${post.title}" berhasil dihapus.`);
+      setConfirmDeletePost(null);
+      showToast(`Postingan "${post.title}" berhasil dihapus.`, "success");
     } catch (err) {
       console.error("Gagal menghapus postingan:", err);
-      setError(
-        err?.response?.data?.error || "Gagal menghapus postingan barang dicari."
-      );
+      const msg =
+        err?.response?.data?.error || "Gagal menghapus postingan barang dicari.";
+      setError(msg);
+      showToast(msg, "error");
     } finally {
       setDeletingPostId(null);
     }
@@ -240,39 +245,25 @@ export default function PapanDicariPage() {
         </button>
       </div>
 
-      {/* Fallback Identitas Guest (untuk kemudahan pengujian ketika belum login) */}
-      {currentUser.isGuest && (
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 text-xs text-slate-600">
+      {/* Info Banner saat Guest */}
+      {!isAuthenticated && (
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-zinc-200 bg-white px-4 py-3.5 text-xs text-zinc-600 shadow-xs">
+          <span>
+            Anda sedang menjelajah sebagai <strong className="text-zinc-900">Guest</strong>. Masuk atau daftar akun untuk memasang permintaan atau mengirim penawaran.
+          </span>
           <div className="flex items-center gap-2">
-            <FaUser className="text-indigo-600" />
-            <span>
-              Mode Pengujian Tamu aktif sebagai{" "}
-              <strong className="text-slate-900">{currentUser.name}</strong> (
-              <code className="rounded bg-slate-100 px-1 py-0.5 text-[11px]">
-                {currentUser.id}
-              </code>
-              )
-            </span>
-          </div>
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-slate-400">Ganti peran:</span>
-            {GUEST_PRESETS.map((preset) => {
-              const active = currentUser.id === preset.id;
-              return (
-                <button
-                  key={preset.id}
-                  type="button"
-                  onClick={() => handleSwitchPreset(preset)}
-                  className={`cursor-pointer rounded-lg px-2.5 py-1 font-semibold transition ${
-                    active
-                      ? "bg-indigo-600 text-white"
-                      : "border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100"
-                  }`}
-                >
-                  {preset.name}
-                </button>
-              );
-            })}
+            <Link
+              to="/login?redirect=/papan-dicari"
+              className="rounded-lg bg-zinc-900 px-3 py-1.5 font-semibold text-white transition hover:bg-zinc-800"
+            >
+              Masuk
+            </Link>
+            <Link
+              to="/register?redirect=/papan-dicari"
+              className="rounded-lg border border-zinc-200 bg-white px-3 py-1.5 font-semibold text-zinc-700 transition hover:bg-zinc-50"
+            >
+              Daftar
+            </Link>
           </div>
         </div>
       )}
@@ -326,14 +317,6 @@ export default function PapanDicariPage() {
           </div>
         </div>
       </section>
-
-      {/* Notification */}
-      {notification && (
-        <div className="mb-5 flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
-          <FaCheckCircle className="shrink-0 text-emerald-600" />
-          <span>{notification}</span>
-        </div>
-      )}
 
       {/* Error */}
       {error && (
@@ -391,7 +374,10 @@ export default function PapanDicariPage() {
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {posts.map((post) => {
             const isOpen = post.status === "open";
-            const isOwner = String(post.user_id) === String(currentUser.id);
+            const isOwner =
+              isAuthenticated &&
+              ((post.buyer_id && String(post.buyer_id) === String(user?.id)) ||
+                (post.user_id && String(post.user_id) === String(user?.id)));
             const isDeleting = deletingPostId === post.id;
 
             return (
@@ -458,7 +444,7 @@ export default function PapanDicariPage() {
                         <button
                           type="button"
                           disabled={isDeleting}
-                          onClick={() => handleDeletePost(post)}
+                          onClick={() => setConfirmDeletePost(post)}
                           className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-red-200 bg-white px-2 py-1 text-[11px] font-semibold text-red-600 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50"
                         >
                           <FaTrash className="text-[10px]" />
@@ -620,6 +606,19 @@ export default function PapanDicariPage() {
           </div>
         </div>
       )}
+
+      {/* Modal Konfirmasi Hapus */}
+      <ConfirmModal
+        isOpen={Boolean(confirmDeletePost)}
+        title="Hapus Postingan"
+        message={`Yakin ingin menghapus postingan "${confirmDeletePost?.title || ""}"? Semua tawaran yang masuk juga akan ikut terhapus.`}
+        confirmLabel="Hapus Postingan"
+        cancelLabel="Batal"
+        variant="danger"
+        loading={deletingPostId !== null}
+        onConfirm={handleConfirmDelete}
+        onCancel={() => setConfirmDeletePost(null)}
+      />
     </main>
   );
 }

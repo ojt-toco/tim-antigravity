@@ -9,48 +9,18 @@ try {
 
 const cors = require("cors");
 const express = require("express");
-const { createClient } = require("@supabase/supabase-js");
+const { getSupabaseClient, readWorkerEnv } = require("./lib/supabase");
 const productRoutes = require("./routes/fakeStoreRoutes");
 const { createHistoryRouter } = require("./routes/historyRoutes");
-const { createWantedRouter } = require("./routes/wantedRoutes");
+const {
+  createWantedOffersRouter,
+  createWantedRouter,
+} = require("./routes/wantedRoutes");
 const { createCompareRouter } = require("./routes/compareRoutes");
-
-let cachedSupabase = null;
-
-function readWorkerEnv() {
-  try {
-    const { env } = require("cloudflare:workers");
-    return env || {};
-  } catch {
-    return {};
-  }
-}
+const { createAuthRouter } = require("./routes/authRoutes");
 
 function getGeminiKey() {
   return (process.env.GEMINI_API_KEY || readWorkerEnv().GEMINI_API_KEY || "").trim();
-}
-
-function getSupabaseClient() {
-  if (cachedSupabase) return cachedSupabase;
-  const workerEnv = readWorkerEnv();
-  const supabaseUrl = (process.env.SUPABASE_URL || workerEnv.SUPABASE_URL || "").trim();
-  const supabaseKey = (
-    process.env.SUPABASE_SERVICE_ROLE_KEY ||
-    workerEnv.SUPABASE_SERVICE_ROLE_KEY ||
-    process.env.SUPABASE_ANON_KEY ||
-    workerEnv.SUPABASE_ANON_KEY ||
-    ""
-  ).trim();
-  if (!supabaseUrl || !supabaseKey) {
-    return null;
-  }
-  try {
-    new URL(supabaseUrl);
-  } catch {
-    return null;
-  }
-  cachedSupabase = createClient(supabaseUrl, supabaseKey);
-  return cachedSupabase;
 }
 
 const ALLOWED_ORIGINS = new Set([
@@ -86,9 +56,11 @@ const app = express();
 app.use(cors(corsOptions));
 app.use(express.json());
 
+app.use("/api/auth", createAuthRouter(getSupabaseClient));
 app.use("/api/products", productRoutes);
 app.use("/api/history", createHistoryRouter(getSupabaseClient));
 app.use("/api/wanted-posts", createWantedRouter(getSupabaseClient));
+app.use("/api/wanted-offers", createWantedOffersRouter(getSupabaseClient));
 app.use("/api/compare", createCompareRouter(getGeminiKey));
 app.use("/api/paket", require("./routes/paketRoutes"));
 
