@@ -468,7 +468,7 @@ export default function PapanDicariPage() {
           aria-labelledby="modal-wanted-title"
           className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4"
         >
-          <div className="w-full max-w-lg rounded-lg border border-slate-200 bg-white p-6 shadow-xl">
+          <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-lg border border-slate-200 bg-white p-5 shadow-xl sm:p-6">
             <div className="mb-4 flex items-center justify-between">
               <h2
                 id="modal-wanted-title"

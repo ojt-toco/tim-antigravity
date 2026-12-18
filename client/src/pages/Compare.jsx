@@ -60,7 +60,112 @@ export default function Compare() {
         </button>
       </div>
 
-      <div className="overflow-x-auto rounded-lg border border-zinc-200 bg-white">
+      {/* Mobile Card View */}
+      <div className="space-y-4 md:hidden">
+        {compareItems.map((product) => {
+          const isBestPrice =
+            compareItems.length > 1 && product.price === lowestPrice;
+          const rate = product.rating?.rate ?? 0;
+          const isBestRating =
+            compareItems.length > 1 && rate === highestRating && rate > 0;
+
+          return (
+            <div
+              key={product.id}
+              className="rounded-lg border border-zinc-200 bg-white p-4"
+            >
+              <div className="flex items-start gap-3">
+                <Link
+                  to={`/product/${product.id}`}
+                  className="flex h-20 w-20 shrink-0 items-center justify-center rounded-lg border border-zinc-100 bg-[#FAFAF9] p-2"
+                >
+                  <img
+                    src={product.image}
+                    alt={product.title}
+                    className="max-h-16 w-auto object-contain"
+                  />
+                </Link>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-start justify-between gap-2">
+                    <Link
+                      to={`/product/${product.id}`}
+                      className="line-clamp-2 text-sm font-semibold text-zinc-900 hover:text-zinc-600"
+                    >
+                      {product.title}
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={() => removeFromCompare(product.id)}
+                      title="Hapus dari perbandingan"
+                      aria-label="Hapus dari perbandingan"
+                      className="shrink-0 cursor-pointer rounded-md p-1.5 text-zinc-400 hover:bg-zinc-100 hover:text-red-600"
+                    >
+                      <FaTimes className="text-xs" />
+                    </button>
+                  </div>
+
+                  <span className="mt-1.5 inline-block rounded-md bg-zinc-100 px-2 py-0.5 text-[11px] font-medium capitalize text-zinc-700">
+                    {product.category}
+                  </span>
+                </div>
+              </div>
+
+              <div className="mt-3 grid grid-cols-2 gap-3 border-t border-zinc-100 pt-3 text-xs">
+                <div>
+                  <span className="block text-zinc-500">Harga</span>
+                  <div className="mt-0.5 flex flex-wrap items-center gap-1.5 tabular-nums">
+                    <span
+                      className={`text-sm font-bold ${
+                        isBestPrice ? "text-emerald-600" : "text-zinc-900"
+                      }`}
+                    >
+                      ${product.price.toFixed(2)}
+                    </span>
+                    {isBestPrice && (
+                      <span className="rounded-md bg-emerald-50 px-1.5 py-0.5 text-[11px] font-semibold text-emerald-700">
+                        Termurah
+                      </span>
+                    )}
+                  </div>
+                </div>
+
+                <div>
+                  <span className="block text-zinc-500">Rating</span>
+                  <div className="mt-0.5 flex flex-wrap items-center gap-1 tabular-nums">
+                    <span className="text-amber-500">★</span>
+                    <span className="font-semibold text-zinc-800">
+                      {product.rating?.rate ?? "-"}
+                    </span>
+                    <span className="text-zinc-500">
+                      ({product.rating?.count ?? 0})
+                    </span>
+                    {isBestRating && (
+                      <span className="rounded-md bg-amber-50 px-1.5 py-0.5 text-[11px] font-semibold text-amber-700">
+                        Tertinggi
+                      </span>
+                    )}
+                  </div>
+                </div>
+              </div>
+
+              <p className="mt-3 line-clamp-3 text-xs leading-relaxed text-zinc-600">
+                {product.description}
+              </p>
+
+              <button
+                type="button"
+                onClick={() => addToCart(product)}
+                className="mt-3 w-full cursor-pointer rounded-lg bg-zinc-900 px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-zinc-800 active:scale-95"
+              >
+                + Keranjang
+              </button>
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Desktop Table View */}
+      <div className="hidden overflow-x-auto rounded-lg border border-zinc-200 bg-white md:block">
         <table className="w-full min-w-[640px] border-collapse text-left text-sm">
           <thead>
             <tr className="border-b border-slate-200 bg-slate-50/60">
