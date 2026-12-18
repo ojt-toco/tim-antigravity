@@ -11,14 +11,14 @@ export default function PriceDropAlert({ products }) {
 
   return (
     <section
-      aria-label="Price Drop Alert"
-      className="mb-6 overflow-hidden rounded-2xl border border-rose-200/80 bg-white shadow-xs"
+      aria-label="Price drop alert"
+      className="mb-6 overflow-hidden rounded-lg border border-rose-200 bg-white"
     >
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-100 px-4 py-3 sm:px-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-200 px-4 py-3 sm:px-5">
         <div className="flex items-center gap-2.5">
           <span className="inline-flex items-center gap-1 rounded-md bg-rose-600 px-2 py-1 text-[11px] font-bold tracking-wide text-white uppercase">
             <FaArrowDown className="text-[9px]" />
-            Price Drop
+            Turun harga
           </span>
           <div className="flex flex-wrap items-baseline gap-x-2">
             <h2 className="text-sm font-bold text-zinc-900">
@@ -53,9 +53,9 @@ export default function PriceDropAlert({ products }) {
             <Link
               key={product.id}
               to={`/product/${product.id}`}
-              className="group flex w-52 shrink-0 snap-start flex-col justify-between rounded-xl border border-zinc-200/80 bg-[#FAFAF9] p-3 transition-colors hover:border-rose-300 hover:bg-white lg:w-auto"
+              className="group flex w-52 shrink-0 snap-start flex-col justify-between rounded-lg border border-zinc-200 bg-[#FAFAF9] p-3 transition-colors hover:border-rose-300 hover:bg-white lg:w-auto"
             >
-              <div className="relative flex h-24 items-center justify-center rounded-lg bg-white p-2">
+              <div className="relative flex h-24 items-center justify-center rounded-md bg-white p-2">
                 <img
                   src={product.image}
                   alt={product.title}

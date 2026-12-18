@@ -26,23 +26,23 @@ export default function Cart() {
 
   if (checkedOut) {
     return (
-      <main className="mx-auto max-w-3xl px-4 py-16 text-center sm:px-6">
-        <div className="rounded-2xl border border-emerald-200 bg-white p-10">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-100 text-2xl text-emerald-600">
+      <main className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
+        <div className="rounded-lg border border-emerald-200 bg-white p-8 text-left">
+          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-100 text-lg text-emerald-700">
             ✓
           </div>
-          <h1 className="mt-4 text-2xl font-bold text-slate-900">
-            Pesanan Berhasil!
+          <h1 className="mt-4 text-2xl font-bold text-zinc-900">
+            Pesanan berhasil!
           </h1>
-          <p className="mt-2 text-sm text-slate-600">
-            Terima kasih telah berbelanja di TocoShop. Pesananmu sedang
+          <p className="mt-2 text-sm text-zinc-600">
+            Terima kasih telah berbelanja di Antigravity Shop. Pesananmu sedang
             diproses.
           </p>
           <Link
             to="/"
-            className="mt-6 inline-block rounded-xl bg-indigo-600 px-6 py-3 text-sm font-semibold text-white hover:bg-indigo-700"
+            className="mt-6 inline-block rounded-lg bg-zinc-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-zinc-800"
           >
-            Lanjut Belanja
+            Lanjut belanja
           </Link>
         </div>
       </main>
@@ -51,19 +51,19 @@ export default function Cart() {
 
   if (cart.length === 0) {
     return (
-      <main className="mx-auto max-w-3xl px-4 py-16 text-center sm:px-6">
-        <div className="rounded-2xl border border-slate-200 bg-white p-10">
-          <h1 className="text-xl font-bold text-slate-900">
-            Keranjang Belanja Kosong
+      <main className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
+        <div className="rounded-lg border border-zinc-200 bg-white p-8 text-left">
+          <h1 className="text-xl font-bold text-zinc-900">
+            Keranjang belanja kosong
           </h1>
-          <p className="mt-2 text-sm text-slate-500">
+          <p className="mt-2 text-sm text-zinc-500">
             Belum ada produk yang ditambahkan ke keranjangmu.
           </p>
           <Link
             to="/"
-            className="mt-6 inline-block rounded-xl bg-indigo-600 px-6 py-3 text-sm font-semibold text-white hover:bg-indigo-700"
+            className="mt-6 inline-block rounded-lg bg-zinc-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-zinc-800"
           >
-            Mulai Belanja
+            Mulai belanja
           </Link>
         </div>
       </main>
@@ -72,8 +72,8 @@ export default function Cart() {
 
   return (
     <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
-      <h1 className="mb-6 text-2xl font-bold text-slate-900">
-        Keranjang Belanja
+      <h1 className="mb-6 text-2xl font-bold text-zinc-900">
+        Keranjang belanja
       </h1>
 
       <div className="grid gap-8 lg:grid-cols-3">
@@ -81,7 +81,7 @@ export default function Cart() {
           {cart.map((item) => (
             <div
               key={item.id}
-              className="flex flex-col gap-4 rounded-xl border border-slate-200 bg-white p-4 sm:flex-row sm:items-center"
+              className="flex flex-col gap-4 rounded-lg border border-zinc-200 bg-white p-4 sm:flex-row sm:items-center"
             >
               <img
                 src={item.image}
@@ -134,25 +134,25 @@ export default function Cart() {
           ))}
         </div>
 
-        <aside className="h-fit rounded-xl border border-slate-200 bg-white p-6">
-          <h2 className="text-lg font-bold text-slate-900">
-            Ringkasan Belanja
+        <aside className="h-fit rounded-lg border border-zinc-200 bg-white p-6">
+          <h2 className="text-lg font-bold text-zinc-900">
+            Ringkasan belanja
           </h2>
 
-          <div className="mt-4 space-y-2 border-b border-slate-100 pb-4 text-sm text-slate-600">
+          <div className="mt-4 space-y-2 border-b border-zinc-100 pb-4 text-sm text-zinc-600">
             <div className="flex justify-between">
               <span>Subtotal</span>
-              <span className="font-semibold text-slate-900">
+              <span className="font-semibold text-zinc-900 tabular-nums">
                 ${totalPrice.toFixed(2)}
               </span>
             </div>
             <div className="flex justify-between">
-              <span>Ongkos Kirim</span>
-              <span className="font-semibold text-emerald-600">Gratis</span>
+              <span>Ongkos kirim</span>
+              <span className="font-semibold text-emerald-700">Gratis</span>
             </div>
           </div>
 
-          <div className="mt-4 flex justify-between text-base font-bold text-slate-900">
+          <div className="mt-4 flex justify-between text-base font-bold text-zinc-900 tabular-nums">
             <span>Total</span>
             <span>${totalPrice.toFixed(2)}</span>
           </div>
@@ -160,9 +160,9 @@ export default function Cart() {
           <button
             type="button"
             onClick={handleCheckout}
-            className="mt-6 w-full cursor-pointer rounded-xl bg-indigo-600 py-3 text-sm font-semibold text-white transition hover:bg-indigo-700 active:scale-95"
+            className="mt-6 w-full cursor-pointer rounded-lg bg-zinc-900 py-3 text-sm font-semibold text-white transition hover:bg-zinc-800 active:scale-95"
           >
-            Checkout Sekarang
+            Checkout sekarang
           </button>
         </aside>
       </div>

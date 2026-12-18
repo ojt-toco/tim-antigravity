@@ -101,13 +101,13 @@ export default function Home() {
     <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
       {!loading && <PriceDropAlert products={priceDropProducts} />}
 
-      <section className="mb-6 flex flex-col justify-between gap-4 rounded-2xl border border-zinc-200/80 bg-zinc-900 px-6 py-7 text-white sm:flex-row sm:items-end sm:px-8">
+      <section className="mb-6 flex flex-col justify-between gap-4 rounded-lg border border-zinc-800 bg-zinc-900 px-6 py-7 text-white sm:flex-row sm:items-end sm:px-8">
         <div>
           <p className="text-xs font-semibold tracking-wider text-zinc-400 uppercase">
-            Katalog Pilihan
+            Katalog pilihan
           </p>
           <h1 className="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">
-            Temukan Produk Favoritmu
+            Temukan produk favoritmu
           </h1>
           <p className="mt-1.5 max-w-xl text-sm text-zinc-300">
             Koleksi fashion, elektronik, dan aksesoris dengan pemantauan harga
@@ -121,14 +121,14 @@ export default function Home() {
               <span className="block text-lg font-bold text-white">
                 {products.length}
               </span>
-              Total Produk
+              Total produk
             </div>
             <div className="h-8 w-px bg-zinc-700" />
             <div>
               <span className="block text-lg font-bold text-rose-400">
                 {priceDropProducts.length}
               </span>
-              Turun Harga
+              Turun harga
             </div>
           </div>
         )}
@@ -142,14 +142,14 @@ export default function Home() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Cari produk atau kategori..."
-            className="w-full rounded-xl border border-zinc-200 bg-white py-2.5 pr-9 pl-9 text-sm text-zinc-800 outline-none transition focus:border-zinc-900 focus:ring-2 focus:ring-zinc-900/10"
+            className="w-full rounded-lg border border-zinc-200 bg-white py-2.5 pr-9 pl-9 text-sm text-zinc-800 outline-none transition focus:border-zinc-900 focus:ring-2 focus:ring-zinc-900/10"
           />
           {search && (
             <button
               type="button"
               onClick={() => setSearch("")}
               aria-label="Hapus pencarian"
-              className="absolute top-1/2 right-2.5 -translate-y-1/2 cursor-pointer rounded-full p-1 text-zinc-400 hover:bg-zinc-100 hover:text-zinc-700"
+              className="absolute top-1/2 right-2.5 -translate-y-1/2 cursor-pointer rounded-md p-1 text-zinc-400 hover:bg-zinc-100 hover:text-zinc-700"
             >
               <FaTimes className="text-xs" />
             </button>
@@ -159,12 +159,12 @@ export default function Home() {
         <select
           value={sortBy}
           onChange={(e) => setSortBy(e.target.value)}
-          className="rounded-xl border border-zinc-200 bg-white px-3.5 py-2.5 text-sm font-medium text-zinc-700 outline-none focus:border-zinc-900"
+          className="rounded-lg border border-zinc-200 bg-white px-3.5 py-2.5 text-sm font-medium text-zinc-700 outline-none focus:border-zinc-900"
         >
-          <option value="default">Urutkan: Default (Diskon di Atas)</option>
-          <option value="price-asc">Harga: Termurah</option>
-          <option value="price-desc">Harga: Termahal</option>
-          <option value="rating">Rating Tertinggi</option>
+          <option value="default">Urutkan: Default (diskon di atas)</option>
+          <option value="price-asc">Harga: termurah</option>
+          <option value="price-desc">Harga: termahal</option>
+          <option value="rating">Rating tertinggi</option>
         </select>
       </section>
 
@@ -172,7 +172,7 @@ export default function Home() {
         <button
           type="button"
           onClick={() => setSelectedCategory("all")}
-          className={`cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-semibold capitalize transition ${
+          className={`cursor-pointer rounded-lg px-3.5 py-1.5 text-xs font-semibold capitalize transition ${
             selectedCategory === "all" && !onlyPriceDrops
               ? "bg-zinc-900 text-white"
               : "bg-white text-zinc-600 ring-1 ring-zinc-200 hover:bg-zinc-50"
@@ -185,13 +185,13 @@ export default function Home() {
           <button
             type="button"
             onClick={() => setOnlyPriceDrops((prev) => !prev)}
-            className={`cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
+            className={`cursor-pointer rounded-lg px-3.5 py-1.5 text-xs font-semibold transition ${
               onlyPriceDrops
                 ? "bg-rose-600 text-white"
                 : "bg-rose-50 text-rose-700 ring-1 ring-rose-200 hover:bg-rose-100"
             }`}
           >
-            Turun Harga ({priceDropProducts.length})
+            Turun harga ({priceDropProducts.length})
           </button>
         )}
 
@@ -200,7 +200,7 @@ export default function Home() {
             key={cat}
             type="button"
             onClick={() => setSelectedCategory(cat)}
-            className={`cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-semibold capitalize transition ${
+            className={`cursor-pointer rounded-lg px-3.5 py-1.5 text-xs font-semibold capitalize transition ${
               selectedCategory === cat
                 ? "bg-zinc-900 text-white"
                 : "bg-white text-zinc-600 ring-1 ring-zinc-200 hover:bg-zinc-50"
@@ -212,7 +212,7 @@ export default function Home() {
       </section>
 
       {error && (
-        <div className="rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-700">
+        <div className="rounded-lg border border-rose-200 bg-rose-50 p-4 text-sm text-rose-700">
           {error}
         </div>
       )}
@@ -222,9 +222,9 @@ export default function Home() {
           {Array.from({ length: 8 }).map((_, idx) => (
             <div
               key={idx}
-              className="h-80 animate-pulse rounded-xl border border-zinc-200 bg-white p-4"
+              className="h-80 animate-pulse rounded-lg border border-zinc-200 bg-white p-4"
             >
-              <div className="h-44 rounded-lg bg-zinc-200" />
+              <div className="h-44 rounded-md bg-zinc-200" />
               <div className="mt-4 h-4 w-3/4 rounded bg-zinc-200" />
               <div className="mt-2 h-4 w-1/2 rounded bg-zinc-200" />
               <div className="mt-6 h-8 rounded bg-zinc-200" />
@@ -232,8 +232,8 @@ export default function Home() {
           ))}
         </div>
       ) : filteredProducts.length === 0 ? (
-        <div className="rounded-2xl border border-zinc-200 bg-white py-14 text-center">
-          <p className="text-sm font-medium text-zinc-600">
+        <div className="rounded-lg border border-zinc-200 bg-white p-8 text-left">
+          <p className="text-sm font-medium text-zinc-700">
             Tidak ada produk yang cocok dengan filter saat ini.
           </p>
           {hasActiveFilters && (
@@ -242,7 +242,7 @@ export default function Home() {
               onClick={resetFilters}
               className="mt-3 cursor-pointer rounded-lg bg-zinc-900 px-4 py-2 text-xs font-semibold text-white transition hover:bg-zinc-800"
             >
-              Reset Filter
+              Reset filter
             </button>
           )}
         </div>

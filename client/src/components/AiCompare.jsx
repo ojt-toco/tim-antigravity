@@ -40,8 +40,8 @@ export default function AiCompare({ items }) {
   }
 
   return (
-    <section className="mt-6 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-      <h2 className="text-lg font-bold text-slate-900">Rekomendasi AI</h2>
+    <section className="mt-6 rounded-lg border border-zinc-200 bg-white p-5">
+      <h2 className="text-lg font-bold text-zinc-900">Rekomendasi AI</h2>
 
       {items.length > 2 && (
         <div className="mt-3 grid gap-3 sm:grid-cols-2">

@@ -49,7 +49,7 @@ export default function ProductDetail() {
   if (loading) {
     return (
       <main className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
-        <div className="h-96 animate-pulse rounded-2xl border border-zinc-200 bg-white p-8" />
+        <div className="h-96 animate-pulse rounded-lg border border-zinc-200 bg-white p-8" />
       </main>
     );
   }
@@ -57,13 +57,13 @@ export default function ProductDetail() {
   if (error || !product) {
     return (
       <main className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
-        <div className="rounded-2xl border border-rose-200 bg-rose-50 p-6 text-center text-rose-700">
+        <div className="rounded-lg border border-rose-200 bg-rose-50 p-6 text-left text-rose-700">
           <p className="text-sm font-medium">{error || "Produk tidak ditemukan."}</p>
           <Link
             to="/"
             className="mt-4 inline-block rounded-lg bg-zinc-900 px-4 py-2 text-sm font-semibold text-white hover:bg-zinc-800"
           >
-            Kembali ke Beranda
+            Kembali ke beranda
           </Link>
         </div>
       </main>
@@ -84,8 +84,8 @@ export default function ProductDetail() {
         </span>
       </nav>
 
-      <div className="grid gap-8 rounded-2xl border border-zinc-200/80 bg-white p-6 md:grid-cols-2 md:p-8">
-        <div className="group flex items-center justify-center overflow-hidden rounded-xl border border-zinc-100 bg-[#FAFAF9] p-8">
+      <div className="grid gap-8 rounded-lg border border-zinc-200 bg-white p-6 md:grid-cols-2 md:p-8">
+        <div className="group flex items-center justify-center overflow-hidden rounded-lg border border-zinc-200 bg-[#FAFAF9] p-8">
           <img
             src={product.image}
             alt={product.title}
@@ -135,7 +135,7 @@ export default function ProductDetail() {
           </div>
 
           <div className="mt-8 flex flex-wrap items-center gap-3 border-t border-zinc-100 pt-6">
-            <div className="flex items-center rounded-xl border border-zinc-200 bg-white">
+            <div className="flex items-center rounded-lg border border-zinc-200 bg-white">
               <button
                 type="button"
                 onClick={() => setQuantity((q) => Math.max(1, q - 1))}
@@ -160,7 +160,7 @@ export default function ProductDetail() {
             <button
               type="button"
               onClick={handleAddToCart}
-              className={`inline-flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold text-white transition-colors active:scale-95 ${
+              className={`inline-flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-lg px-6 py-3 text-sm font-semibold text-white transition-colors active:scale-95 ${
                 added
                   ? "bg-emerald-600 hover:bg-emerald-700"
                   : "bg-zinc-900 hover:bg-zinc-800"
@@ -168,10 +168,10 @@ export default function ProductDetail() {
             >
               {added ? (
                 <>
-                  <FaCheck className="text-xs" /> Ditambahkan ke Keranjang
+                  <FaCheck className="text-xs" /> Ditambahkan ke keranjang
                 </>
               ) : (
-                "Tambah ke Keranjang"
+                "Tambah ke keranjang"
               )}
             </button>
           </div>

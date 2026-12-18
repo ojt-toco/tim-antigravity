@@ -10,23 +10,25 @@ export default function Compare() {
 
   if (compareItems.length === 0) {
     return (
-      <main className="mx-auto max-w-6xl px-4 py-16 text-center sm:px-6">
-        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-indigo-50 text-2xl text-indigo-600">
-          <FaBalanceScale />
+      <main className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+        <div className="rounded-lg border border-zinc-200 bg-white p-8 text-left">
+          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-zinc-100 text-lg text-zinc-700">
+            <FaBalanceScale />
+          </div>
+          <h1 className="mt-4 text-2xl font-bold text-zinc-900">
+            Belum ada produk untuk dibandingkan
+          </h1>
+          <p className="mt-2 max-w-lg text-sm text-zinc-600">
+            Pilih minimal 2 produk dari halaman utama untuk membandingkan harga,
+            rating, dan detailnya secara berdampingan.
+          </p>
+          <Link
+            to="/"
+            className="mt-6 inline-block rounded-lg bg-zinc-900 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-zinc-800"
+          >
+            Jelajahi produk
+          </Link>
         </div>
-        <h1 className="mt-4 text-2xl font-bold text-slate-900">
-          Belum Ada Produk untuk Dibandingkan
-        </h1>
-        <p className="mt-2 text-sm text-slate-600">
-          Pilih minimal 2 produk dari halaman utama untuk membandingkan harga,
-          rating, dan detailnya secara berdampingan.
-        </p>
-        <Link
-          to="/"
-          className="mt-6 inline-block rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-indigo-700"
-        >
-          Jelajahi Produk
-        </Link>
       </main>
     );
   }
@@ -40,10 +42,10 @@ export default function Compare() {
     <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">
-            Bandingkan Produk
+          <h1 className="text-2xl font-bold text-zinc-900">
+            Bandingkan produk
           </h1>
-          <p className="mt-1 text-sm text-slate-600">
+          <p className="mt-1 text-sm text-zinc-600">
             Menampilkan {compareItems.length} produk (maksimal 4 produk)
           </p>
         </div>
@@ -54,11 +56,11 @@ export default function Compare() {
           className="flex cursor-pointer items-center gap-2 rounded-lg border border-red-200 bg-white px-3.5 py-2 text-xs font-semibold text-red-600 transition-colors hover:bg-red-50"
         >
           <FaTrash />
-          Hapus Semua
+          Hapus semua
         </button>
       </div>
 
-      <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm">
+      <div className="overflow-x-auto rounded-lg border border-zinc-200 bg-white">
         <table className="w-full min-w-[640px] border-collapse text-left text-sm">
           <thead>
             <tr className="border-b border-slate-200 bg-slate-50/60">
@@ -86,7 +88,7 @@ export default function Compare() {
                     </Link>
                     <Link
                       to={`/product/${product.id}`}
-                      className="mt-3 line-clamp-2 text-center text-sm font-semibold text-slate-800 hover:text-indigo-600"
+                      className="mt-3 line-clamp-2 text-left text-sm font-semibold text-zinc-800 hover:text-zinc-600"
                     >
                       {product.title}
                     </Link>

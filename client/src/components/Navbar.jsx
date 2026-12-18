@@ -35,7 +35,7 @@ export default function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-zinc-200/80 bg-white/95 backdrop-blur">
+    <header className="sticky top-0 z-50 border-b border-zinc-200 bg-white">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
         <Link to="/" className="flex shrink-0 items-center gap-2.5">
           <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-zinc-900 text-sm font-bold tracking-tight text-white">
@@ -68,7 +68,7 @@ export default function Navbar() {
 
           <NavLink to="/papan-dicari" className={navLinkClass}>
             <FaBullhorn className="text-xs" />
-            <span className="hidden sm:inline">Papan Dicari</span>
+            <span className="hidden sm:inline">Papan dicari</span>
           </NavLink>
 
           <NavLink to="/riwayat" className={navLinkClass}>

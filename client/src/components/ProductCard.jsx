@@ -25,10 +25,10 @@ export default function ProductCard({ product }) {
 
   return (
     <div
-      className={`group flex flex-col overflow-hidden rounded-2xl border bg-white transition-all hover:shadow-sm ${
+      className={`group flex flex-col overflow-hidden rounded-lg border bg-white transition-colors ${
         product.hasPriceDrop
-          ? "border-rose-200/90 hover:border-rose-300"
-          : "border-zinc-200/80 hover:border-zinc-300"
+          ? "border-rose-200 hover:border-rose-300"
+          : "border-zinc-200 hover:border-zinc-300"
       }`}
     >
       <Link

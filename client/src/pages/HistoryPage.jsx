@@ -18,12 +18,12 @@ import {
 const TABS = [
   {
     key: "viewed",
-    label: "Terakhir Dilihat",
+    label: "Terakhir dilihat",
     icon: FaClock,
   },
   {
     key: "purchased",
-    label: "Beli Lagi",
+    label: "Beli lagi",
     icon: FaShoppingBag,
   },
 ];
@@ -179,12 +179,12 @@ export default function HistoryPage() {
           className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
         >
           <FaRedo className={isLoading ? "animate-spin" : ""} />
-          <span>Muat Ulang</span>
+          <span>Muat ulang</span>
         </button>
       </div>
 
       {/* Tab Navigation */}
-      <div className="mb-6 inline-flex rounded-xl border border-slate-200 bg-white p-1 shadow-xs">
+      <div className="mb-6 inline-flex rounded-lg border border-zinc-200 bg-white p-1">
         {TABS.map((tab) => {
           const Icon = tab.icon;
           const isActive = activeTab === tab.key;
@@ -193,10 +193,10 @@ export default function HistoryPage() {
               key={tab.key}
               type="button"
               onClick={() => setActiveTab(tab.key)}
-              className={`flex cursor-pointer items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-colors ${
+              className={`flex cursor-pointer items-center gap-2 rounded-md px-4 py-2 text-sm font-semibold transition-colors ${
                 isActive
-                  ? "bg-indigo-600 text-white"
-                  : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                  ? "bg-zinc-900 text-white"
+                  : "text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900"
               }`}
             >
               <Icon className="text-xs" />
@@ -208,7 +208,7 @@ export default function HistoryPage() {
 
       {/* Notification Banner */}
       {notification && (
-        <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
           <div className="flex items-center gap-2">
             <FaCheckCircle className="shrink-0 text-emerald-600" />
             <span>{notification}</span>
@@ -217,14 +217,14 @@ export default function HistoryPage() {
             to="/cart"
             className="font-semibold text-emerald-700 underline hover:text-emerald-900"
           >
-            Lihat Keranjang →
+            Lihat keranjang →
           </Link>
         </div>
       )}
 
       {/* Error Banner */}
       {error && (
-        <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
           <span>{error}</span>
           <button
             type="button"
@@ -232,32 +232,32 @@ export default function HistoryPage() {
             onClick={handleRefresh}
             className="cursor-pointer rounded-lg bg-red-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-50"
           >
-            Coba Lagi
+            Coba lagi
           </button>
         </div>
       )}
 
       {/* Empty State */}
       {loadedTabs[activeTab] && items.length === 0 ? (
-        <div className="rounded-2xl border border-slate-200 bg-white px-6 py-16 text-center">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-indigo-50 text-xl text-indigo-600">
+        <div className="rounded-lg border border-zinc-200 bg-white p-8 text-left">
+          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-zinc-100 text-lg text-zinc-700">
             {activeTab === "viewed" ? <FaClock /> : <FaShoppingBag />}
           </div>
-          <h2 className="mt-4 text-lg font-bold text-slate-900">
+          <h2 className="mt-4 text-lg font-bold text-zinc-900">
             {activeTab === "viewed"
-              ? "Belum Ada Produk yang Dilihat"
-              : "Belum Ada Riwayat Pembelian"}
+              ? "Belum ada produk yang dilihat"
+              : "Belum ada riwayat pembelian"}
           </h2>
-          <p className="mx-auto mt-2 max-w-md text-sm text-slate-500">
+          <p className="mt-2 max-w-md text-sm text-zinc-500">
             {activeTab === "viewed"
               ? "Produk yang kamu buka atau klik detailnya akan muncul di sini secara otomatis."
               : "Produk yang pernah kamu checkout akan tersimpan di sini agar mudah dibeli lagi."}
           </p>
           <Link
             to="/"
-            className="mt-6 inline-block rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-indigo-700"
+            className="mt-6 inline-block rounded-lg bg-zinc-900 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-zinc-800"
           >
-            Jelajahi Produk
+            Jelajahi produk
           </Link>
         </div>
       ) : (
@@ -269,7 +269,7 @@ export default function HistoryPage() {
             return (
               <div
                 key={item.id}
-                className="flex flex-col justify-between overflow-hidden rounded-xl border border-slate-200 bg-white transition-shadow hover:shadow-md"
+                className="flex flex-col justify-between overflow-hidden rounded-lg border border-zinc-200 bg-white transition-colors hover:border-zinc-300"
               >
                 <div>
                   <Link
