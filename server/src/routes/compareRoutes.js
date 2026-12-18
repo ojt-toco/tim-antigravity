@@ -12,7 +12,6 @@ async function tanyaAI(ai, request) {
       return await ai.models.generateContent({ ...request, model });
     } catch (err) {
       console.warn(model, "gagal:", err.status || err.message);
-      // API key atau request salah: ganti model tidak akan membantu
       if ([400, 401, 403].includes(err.status)) throw err;
       lastError = err;
     }
