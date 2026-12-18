@@ -3,8 +3,8 @@ import { Link, useParams } from "react-router-dom";
 import { FaArrowDown, FaCheck } from "react-icons/fa";
 import { getProductById } from "../services/api";
 import { enrichProductWithPriceDrop } from "../services/priceDropService";
-import { useCart } from "../context/CartContext";
 import { formatRupiah } from "../utils/currency";
+import { useCart } from "../context/CartContext";
 
 export default function ProductDetail() {
   const { id } = useParams();
@@ -113,11 +113,11 @@ export default function ProductDetail() {
 
             {product.hasPriceDrop && product.originalPrice ? (
               <div className="mt-5 flex flex-wrap items-center gap-3 tabular-nums">
-                <span className="text-3xl font-bold text-rose-600">
-                  ${product.price.toFixed(2)}
+                <span className="text-2xl font-bold text-rose-600 sm:text-3xl">
+                  {formatRupiah(product.price)}
                 </span>
-                <span className="text-lg text-zinc-400 line-through">
-                  ${product.originalPrice.toFixed(2)}
+                <span className="text-base text-zinc-400 line-through sm:text-lg">
+                  {formatRupiah(product.originalPrice)}
                 </span>
                 <span className="inline-flex items-center gap-1 rounded-md bg-rose-600 px-2.5 py-1 text-xs font-bold text-white">
                   <FaArrowDown className="text-[10px]" />
@@ -125,8 +125,8 @@ export default function ProductDetail() {
                 </span>
               </div>
             ) : (
-              <p className="mt-5 text-3xl font-bold text-zinc-900 tabular-nums">
-                {formatRupiah(product.price.toFixed(2))}
+              <p className="mt-5 text-2xl font-bold text-zinc-900 tabular-nums sm:text-3xl">
+                {formatRupiah(product.price)}
               </p>
             )}
 
