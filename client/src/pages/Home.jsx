@@ -101,31 +101,31 @@ export default function Home() {
     <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
       {!loading && <PriceDropAlert products={priceDropProducts} />}
 
-      <section className="mb-6 flex flex-col justify-between gap-4 rounded-lg border border-zinc-800 bg-zinc-900 px-6 py-7 text-white sm:flex-row sm:items-end sm:px-8">
+      <section className="mb-6 flex flex-col justify-between gap-4 rounded-lg border border-brand-border bg-brand px-6 py-7 text-brand-ink sm:flex-row sm:items-end sm:px-8">
         <div>
-          <p className="text-xs font-semibold tracking-wider text-zinc-400 uppercase">
+          <p className="text-xs font-semibold tracking-wider text-brand-ink-muted uppercase">
             Katalog pilihan
           </p>
-          <h1 className="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">
+          <h1 className="mt-1 text-2xl font-bold tracking-tight text-brand-ink sm:text-3xl">
             Temukan produk favoritmu
           </h1>
-          <p className="mt-1.5 max-w-xl text-sm text-zinc-300">
+          <p className="mt-1.5 max-w-xl text-sm text-brand-ink-muted">
             Koleksi fashion, elektronik, dan aksesoris dengan pemantauan harga
             harian.
           </p>
         </div>
 
         {!loading && (
-          <div className="flex items-center gap-4 text-xs text-zinc-300 tabular-nums">
+          <div className="flex items-center gap-4 text-xs text-brand-ink-muted tabular-nums">
             <div>
-              <span className="block text-lg font-bold text-white">
+              <span className="block text-lg font-bold text-brand-ink">
                 {products.length}
               </span>
               Total produk
             </div>
-            <div className="h-8 w-px bg-zinc-700" />
-            <div>
-              <span className="block text-lg font-bold text-rose-400">
+            <div className="h-8 w-px bg-brand-ink/20" />
+            <div className="font-semibold text-red-700">
+              <span className="block text-lg font-bold text-red-700">
                 {priceDropProducts.length}
               </span>
               Turun harga
@@ -142,7 +142,7 @@ export default function Home() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Cari produk atau kategori..."
-            className="w-full rounded-lg border border-zinc-200 bg-white py-2.5 pr-9 pl-9 text-sm text-zinc-800 outline-none transition focus:border-zinc-900 focus:ring-2 focus:ring-zinc-900/10"
+            className="w-full rounded-lg border border-zinc-200 bg-white py-2.5 pr-9 pl-9 text-sm text-zinc-800 outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-soft"
           />
           {search && (
             <button
@@ -159,7 +159,7 @@ export default function Home() {
         <select
           value={sortBy}
           onChange={(e) => setSortBy(e.target.value)}
-          className="rounded-lg border border-zinc-200 bg-white px-3.5 py-2.5 text-sm font-medium text-zinc-700 outline-none focus:border-zinc-900"
+          className="rounded-lg border border-zinc-200 bg-white px-3.5 py-2.5 text-sm font-medium text-zinc-700 outline-none focus:border-brand"
         >
           <option value="default">Urutkan: Default (diskon di atas)</option>
           <option value="price-asc">Harga: termurah</option>
@@ -174,7 +174,7 @@ export default function Home() {
           onClick={() => setSelectedCategory("all")}
           className={`cursor-pointer rounded-lg px-3.5 py-1.5 text-xs font-semibold capitalize transition ${
             selectedCategory === "all" && !onlyPriceDrops
-              ? "bg-zinc-900 text-white"
+              ? "bg-brand text-brand-ink"
               : "bg-white text-zinc-600 ring-1 ring-zinc-200 hover:bg-zinc-50"
           }`}
         >
@@ -202,7 +202,7 @@ export default function Home() {
             onClick={() => setSelectedCategory(cat)}
             className={`cursor-pointer rounded-lg px-3.5 py-1.5 text-xs font-semibold capitalize transition ${
               selectedCategory === cat
-                ? "bg-zinc-900 text-white"
+                ? "bg-brand text-brand-ink"
                 : "bg-white text-zinc-600 ring-1 ring-zinc-200 hover:bg-zinc-50"
             }`}
           >
@@ -240,7 +240,7 @@ export default function Home() {
             <button
               type="button"
               onClick={resetFilters}
-              className="mt-3 cursor-pointer rounded-lg bg-zinc-900 px-4 py-2 text-xs font-semibold text-white transition hover:bg-zinc-800"
+              className="mt-3 cursor-pointer rounded-lg bg-brand px-4 py-2 text-xs font-semibold text-brand-ink transition hover:bg-brand-hover"
             >
               Reset filter
             </button>

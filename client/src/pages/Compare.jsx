@@ -24,7 +24,7 @@ export default function Compare() {
           </p>
           <Link
             to="/"
-            className="mt-6 inline-block rounded-lg bg-zinc-900 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-zinc-800"
+            className="mt-6 inline-block rounded-lg bg-brand px-5 py-2.5 text-sm font-semibold text-brand-ink transition-colors hover:bg-brand-hover"
           >
             Jelajahi produk
           </Link>
@@ -110,13 +110,13 @@ export default function Compare() {
                   <td key={product.id} className="p-4">
                     <span
                       className={`text-base font-bold ${
-                        isBestPrice ? "text-emerald-600" : "text-slate-900"
+                        isBestPrice ? "text-brand-link" : "text-slate-900"
                       }`}
                     >
                       ${product.price.toFixed(2)}
                     </span>
                     {isBestPrice && (
-                      <span className="ml-2 inline-block rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-semibold text-emerald-700">
+                      <span className="ml-2 inline-block rounded-full bg-brand-soft px-2 py-0.5 text-xs font-semibold text-brand-ink ring-1 ring-brand-border">
                         Termurah
                       </span>
                     )}
@@ -190,7 +190,7 @@ export default function Compare() {
                   <button
                     type="button"
                     onClick={() => addToCart(product)}
-                    className="w-full cursor-pointer rounded-lg bg-indigo-600 px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-indigo-700 active:scale-95"
+                    className="w-full cursor-pointer rounded-lg bg-brand px-3 py-2 text-xs font-semibold text-brand-ink transition-colors hover:bg-brand-hover active:scale-95"
                   >
                     + Keranjang
                   </button>

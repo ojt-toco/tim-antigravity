@@ -96,7 +96,7 @@ export default function ProductCard({ product }) {
               aria-label={compared ? "Hapus dari perbandingan" : "Bandingkan produk"}
               className={`cursor-pointer rounded-lg border px-2.5 py-2 text-xs font-semibold transition-colors active:scale-95 ${
                 compared
-                  ? "border-zinc-900 bg-zinc-900 text-white"
+                  ? "border-brand bg-brand text-brand-ink"
                   : "border-zinc-200 bg-white text-zinc-600 hover:bg-zinc-100"
               }`}
             >
@@ -105,10 +105,10 @@ export default function ProductCard({ product }) {
             <button
               type="button"
               onClick={handleAddToCart}
-              className={`inline-flex cursor-pointer items-center gap-1 rounded-lg px-3 py-2 text-xs font-semibold text-white transition-colors active:scale-95 ${
+              className={`inline-flex cursor-pointer items-center gap-1 rounded-lg px-3 py-2 text-xs font-semibold text-brand-ink transition-colors active:scale-95 ${
                 added
-                  ? "bg-emerald-600 hover:bg-emerald-700"
-                  : "bg-zinc-900 hover:bg-zinc-800"
+                  ? "bg-brand-soft ring-1 ring-brand-border hover:bg-brand"
+                  : "bg-brand hover:bg-brand-hover"
               }`}
             >
               {added ? (

@@ -72,13 +72,13 @@ export default function AiCompare({ items }) {
           onChange={(e) => setKebutuhan(e.target.value)}
           maxLength={200}
           placeholder="Kebutuhanmu, misalnya: untuk kerja harian (opsional)"
-          className="flex-1 rounded-lg border border-slate-200 px-3 py-2 text-sm"
+          className="flex-1 rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand-soft"
         />
         <button
           type="button"
           onClick={bandingkan}
           disabled={loading}
-          className="cursor-pointer rounded-lg bg-indigo-600 px-5 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:cursor-wait disabled:opacity-60"
+          className="cursor-pointer rounded-lg bg-brand px-5 py-2 text-sm font-semibold text-brand-ink hover:bg-brand-hover disabled:cursor-wait disabled:opacity-60"
         >
           {loading ? "Menganalisis..." : "Tanya AI"}
         </button>
@@ -88,7 +88,7 @@ export default function AiCompare({ items }) {
 
       {hasil && (
         <div className="mt-4">
-          <p className="font-semibold text-emerald-700">
+          <p className="font-semibold text-brand-link">
             {hasil.pemenang === "SERI"
               ? "Keduanya seimbang"
               : `Lebih disarankan: ${judul(hasil.pemenang === "A" ? hasil.idA : hasil.idB)}`}
@@ -101,7 +101,7 @@ export default function AiCompare({ items }) {
                 <h3 className="font-semibold text-slate-800">{judul(hasil[`id${k}`])}</h3>
                 <ul className="mt-2 space-y-1">
                   {hasil[`kelebihan${k}`].map((t, i) => (
-                    <li key={`plus-${i}`} className="text-emerald-700">+ {t}</li>
+                    <li key={`plus-${i}`} className="text-brand-link">+ {t}</li>
                   ))}
                   {hasil[`kekurangan${k}`].map((t, i) => (
                     <li key={`minus-${i}`} className="text-red-600">- {t}</li>

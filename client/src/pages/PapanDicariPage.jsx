@@ -225,7 +225,7 @@ export default function PapanDicariPage() {
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-600 text-sm text-white">
+            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand text-sm text-brand-ink">
               <FaBullhorn />
             </span>
             <h1 className="text-2xl font-bold text-slate-900">Papan Dicari</h1>
@@ -238,7 +238,7 @@ export default function PapanDicariPage() {
         <button
           type="button"
           onClick={handleOpenModal}
-          className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700 active:scale-95"
+          className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-brand px-4 py-2.5 text-sm font-semibold text-brand-ink transition hover:bg-brand-hover active:scale-95"
         >
           <FaPlus className="text-xs" />
           <span>Pasang Info Dicari</span>
@@ -254,7 +254,7 @@ export default function PapanDicariPage() {
           <div className="flex items-center gap-2">
             <Link
               to="/login?redirect=/papan-dicari"
-              className="rounded-lg bg-zinc-900 px-3 py-1.5 font-semibold text-white transition hover:bg-zinc-800"
+              className="rounded-lg bg-brand px-3 py-1.5 font-semibold text-brand-ink transition hover:bg-brand-hover"
             >
               Masuk
             </Link>
@@ -277,7 +277,7 @@ export default function PapanDicariPage() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Cari judul barang yang dicari..."
-            className="w-full rounded-lg border border-slate-200 bg-slate-50/50 py-2 pr-4 pl-9 text-sm text-slate-800 outline-none transition focus:border-indigo-500 focus:bg-white focus:ring-2 focus:ring-indigo-100"
+            className="w-full rounded-lg border border-slate-200 bg-slate-50/50 py-2 pr-4 pl-9 text-sm text-slate-800 outline-none transition focus:border-brand focus:bg-white focus:ring-2 focus:ring-brand-soft"
           />
         </div>
 
@@ -286,7 +286,7 @@ export default function PapanDicariPage() {
             value={selectedCategory}
             onChange={(e) => setSelectedCategory(e.target.value)}
             aria-label="Filter kategori"
-            className="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-700 capitalize outline-none focus:border-indigo-500"
+            className="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-700 capitalize outline-none focus:border-brand"
           >
             <option value="all">Semua Kategori</option>
             {categories.map((cat) => (
@@ -306,7 +306,7 @@ export default function PapanDicariPage() {
                   onClick={() => setSelectedStatus(opt.key)}
                   className={`cursor-pointer rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
                     active
-                      ? "bg-indigo-600 text-white"
+                      ? "bg-brand text-brand-ink"
                       : "text-slate-600 hover:bg-white hover:text-slate-900"
                   }`}
                 >
@@ -351,8 +351,8 @@ export default function PapanDicariPage() {
           ))}
         </div>
       ) : posts.length === 0 ? (
-        <div className="rounded-lg border border-slate-200 bg-white px-6 py-16 text-left">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-indigo-50 text-xl text-indigo-600">
+        <div className="rounded-lg border border-slate-200 bg-white px-6 py-16 text-center">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-brand-soft text-xl text-brand-ink">
             <FaBullhorn />
           </div>
           <h2 className="mt-4 text-lg font-bold text-slate-900">
@@ -364,7 +364,7 @@ export default function PapanDicariPage() {
           <button
             type="button"
             onClick={handleOpenModal}
-            className="mt-6 inline-flex cursor-pointer items-center gap-2 rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700"
+            className="mt-6 inline-flex cursor-pointer items-center gap-2 rounded-lg bg-brand px-5 py-2.5 text-sm font-semibold text-brand-ink transition hover:bg-brand-hover"
           >
             <FaPlus className="text-xs" />
             <span>Pasang Info Dicari</span>
@@ -383,7 +383,7 @@ export default function PapanDicariPage() {
             return (
               <div
                 key={post.id}
-                className="group flex flex-col justify-between rounded-lg border border-slate-200 bg-white p-5 transition hover:-translate-y-0.5 hover:border-indigo-300"
+                className="group flex flex-col justify-between rounded-lg border border-slate-200 bg-white p-5 transition hover:-translate-y-0.5 hover:border-brand-border"
               >
                 <Link to={`/papan-dicari/${post.id}`} className="block flex-1">
                   <div className="flex flex-wrap items-center justify-between gap-2">
@@ -394,14 +394,14 @@ export default function PapanDicariPage() {
                       className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
                         isOpen
                           ? "bg-amber-50 text-amber-700 ring-1 ring-amber-200"
-                          : "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200"
+                          : "bg-brand-soft text-brand-ink ring-1 ring-brand-border"
                       }`}
                     >
                       {isOpen ? "Dicari" : "Terpenuhi"}
                     </span>
                   </div>
 
-                  <h2 className="mt-3 line-clamp-2 text-base font-bold text-slate-900 transition-colors group-hover:text-indigo-600">
+                  <h2 className="mt-3 line-clamp-2 text-base font-bold text-slate-900 transition-colors group-hover:text-brand-link">
                     {post.title}
                   </h2>
 
@@ -411,11 +411,11 @@ export default function PapanDicariPage() {
                     </p>
                   )}
 
-                  <div className="mt-4 rounded-lg bg-indigo-50/70 px-3.5 py-2.5">
-                    <span className="block text-[11px] font-medium text-indigo-700">
+                  <div className="mt-4 rounded-lg bg-brand-soft/70 px-3.5 py-2.5">
+                    <span className="block text-[11px] font-medium text-brand-link">
                       Bujet Maksimal
                     </span>
-                    <span className="text-lg font-bold text-indigo-900">
+                    <span className="text-lg font-bold text-brand-ink">
                       {formatRupiah(post.max_budget)}
                     </span>
                   </div>
@@ -428,7 +428,7 @@ export default function PapanDicariPage() {
                       <span className="truncate">{post.location}</span>
                     </span>
                     <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-slate-100 px-2.5 py-0.5 font-semibold text-slate-700">
-                      <FaCommentDots className="text-indigo-600" />
+                      <FaCommentDots className="text-brand-link" />
                       {post.offer_count ?? 0} tawaran
                     </span>
                   </div>
@@ -466,7 +466,7 @@ export default function PapanDicariPage() {
           role="dialog"
           aria-modal="true"
           aria-labelledby="modal-wanted-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4"
+          className="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4"
         >
           <div className="w-full max-w-lg rounded-lg border border-slate-200 bg-white p-6 shadow-xl">
             <div className="mb-4 flex items-center justify-between">
@@ -505,7 +505,7 @@ export default function PapanDicariPage() {
                     setForm((prev) => ({ ...prev, title: e.target.value }))
                   }
                   placeholder="Contoh: Kamera Mirrorless Sony A6400 Kit"
-                  className="w-full rounded-lg border border-slate-200 px-3.5 py-2 text-sm text-slate-800 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+                  className="w-full rounded-lg border border-slate-200 px-3.5 py-2 text-sm text-slate-800 outline-none focus:border-brand focus:ring-2 focus:ring-brand-soft"
                 />
               </div>
 
@@ -520,7 +520,7 @@ export default function PapanDicariPage() {
                     onChange={(e) =>
                       setForm((prev) => ({ ...prev, category: e.target.value }))
                     }
-                    className="w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-800 capitalize outline-none focus:border-indigo-500"
+                    className="w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-800 capitalize outline-none focus:border-brand"
                   >
                     {categories.map((cat) => (
                       <option key={cat} value={cat} className="capitalize">
@@ -546,7 +546,7 @@ export default function PapanDicariPage() {
                       }))
                     }
                     placeholder="Contoh: 50.000 atau 8500000"
-                    className="w-full rounded-lg border border-slate-200 px-3.5 py-2 text-sm text-slate-800 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+                    className="w-full rounded-lg border border-slate-200 px-3.5 py-2 text-sm text-slate-800 outline-none focus:border-brand focus:ring-2 focus:ring-brand-soft"
                   />
                 </div>
               </div>
@@ -563,7 +563,7 @@ export default function PapanDicariPage() {
                     setForm((prev) => ({ ...prev, location: e.target.value }))
                   }
                   placeholder="Contoh: Bandung / Jakarta Selatan"
-                  className="w-full rounded-lg border border-slate-200 px-3.5 py-2 text-sm text-slate-800 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+                  className="w-full rounded-lg border border-slate-200 px-3.5 py-2 text-sm text-slate-800 outline-none focus:border-brand focus:ring-2 focus:ring-brand-soft"
                 />
               </div>
 
@@ -581,7 +581,7 @@ export default function PapanDicariPage() {
                     }))
                   }
                   placeholder="Jelaskan kondisi yang diinginkan, kelengkapan, atau preferensi pengiriman..."
-                  className="w-full rounded-lg border border-slate-200 px-3.5 py-2 text-sm text-slate-800 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+                  className="w-full rounded-lg border border-slate-200 px-3.5 py-2 text-sm text-slate-800 outline-none focus:border-brand focus:ring-2 focus:ring-brand-soft"
                 />
               </div>
 
@@ -597,7 +597,7 @@ export default function PapanDicariPage() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="cursor-pointer rounded-lg bg-indigo-600 px-5 py-2 text-sm font-semibold text-white transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="cursor-pointer rounded-lg bg-brand px-5 py-2 text-sm font-semibold text-brand-ink transition hover:bg-brand-hover disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {submitting ? "Menyimpan..." : "Terbitkan Permintaan"}
                 </button>

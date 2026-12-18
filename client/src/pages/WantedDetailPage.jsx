@@ -46,7 +46,7 @@ const OFFER_STATUS_BADGE = {
   },
   accepted: {
     label: "Diterima",
-    className: "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200",
+    className: "bg-brand-soft text-brand-ink ring-1 ring-brand-border",
   },
   rejected: {
     label: "Ditolak",
@@ -270,7 +270,7 @@ export default function WantedDetailPage() {
           <p className="font-medium">{error || "Postingan tidak ditemukan."}</p>
           <Link
             to="/papan-dicari"
-            className="mt-4 inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
+            className="mt-4 inline-flex items-center gap-2 rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-brand-ink hover:bg-brand-hover"
           >
             <FaArrowLeft className="text-xs" />
             <span>Kembali ke Papan Dicari</span>
@@ -294,7 +294,7 @@ export default function WantedDetailPage() {
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <Link
           to="/papan-dicari"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-indigo-600"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-brand-link"
         >
           <FaArrowLeft className="text-xs" />
           <span>Kembali ke Papan Dicari</span>
@@ -319,7 +319,7 @@ export default function WantedDetailPage() {
               className={`rounded-full px-3 py-1 text-xs font-semibold ${
                 isOpen
                   ? "bg-amber-50 text-amber-700 ring-1 ring-amber-200"
-                  : "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200"
+                  : "bg-brand-soft text-brand-ink ring-1 ring-brand-border"
               }`}
             >
               {isOpen ? "Masih Dicari" : "Terpenuhi"}
@@ -358,11 +358,11 @@ export default function WantedDetailPage() {
         )}
 
         <div className="mt-6 grid gap-4 border-t border-slate-100 pt-5 sm:grid-cols-3">
-          <div className="rounded-lg bg-indigo-50/70 p-4">
-            <span className="block text-xs font-medium text-indigo-700">
+          <div className="rounded-lg bg-brand-soft/70 p-4">
+            <span className="block text-xs font-medium text-brand-link">
               Bujet Maksimal
             </span>
-            <span className="mt-1 block text-xl font-bold text-indigo-900">
+            <span className="mt-1 block text-xl font-bold text-brand-ink">
               {formatRupiah(post.max_budget)}
             </span>
           </div>
@@ -372,7 +372,7 @@ export default function WantedDetailPage() {
               Lokasi Pembeli
             </span>
             <span className="mt-1 inline-flex items-center gap-1.5 text-sm font-semibold text-slate-800">
-              <FaMapMarkerAlt className="text-indigo-600" />
+              <FaMapMarkerAlt className="text-brand-link" />
               {post.location}
             </span>
           </div>
@@ -382,10 +382,10 @@ export default function WantedDetailPage() {
               Dipasang Oleh
             </span>
             <span className="mt-1 inline-flex items-center gap-1.5 text-sm font-semibold text-slate-800">
-              <FaUser className="text-indigo-600" />
+              <FaUser className="text-brand-link" />
               {post.author_name || "Pembeli"}
               {isOwner && (
-                <span className="rounded-full bg-indigo-100 px-2 py-0.5 text-[10px] font-bold text-indigo-700">
+                <span className="rounded-full bg-brand-soft px-2 py-0.5 text-[10px] font-bold text-brand-ink ring-1 ring-brand-border">
                   Milikmu
                 </span>
               )}
@@ -417,7 +417,7 @@ export default function WantedDetailPage() {
 
                 <Link
                   to={`/login?redirect=${redirectPath}`}
-                  className="inline-flex items-center gap-2 rounded-lg bg-zinc-900 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-zinc-800"
+                  className="inline-flex items-center gap-2 rounded-lg bg-brand px-4 py-2.5 text-xs font-semibold text-brand-ink transition hover:bg-brand-hover"
                 >
                   <FaStore />
                   <span>Login sebagai Seller untuk membalas</span>
@@ -443,7 +443,7 @@ export default function WantedDetailPage() {
                   <button
                     type="button"
                     onClick={() => setIsUpgradeModalOpen(true)}
-                    className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-indigo-700"
+                    className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-brand px-4 py-2.5 text-xs font-semibold text-brand-ink transition hover:bg-brand-hover"
                   >
                     <FaStore />
                     <span>Aktifkan Mode Penjual</span>
@@ -461,7 +461,7 @@ export default function WantedDetailPage() {
 
           {/* 3. Pemilik Postingan */}
           {isOwner && (
-            <div className="mt-6 rounded-lg border border-indigo-200 bg-indigo-50 px-4 py-3 text-xs font-medium text-indigo-800">
+            <div className="mt-6 rounded-lg border border-brand-border bg-brand-soft px-4 py-3 text-xs font-medium text-brand-ink">
               Ini adalah permintaan yang kamu pasang. Pilih salah satu tawaran penjual di bawah dengan tombol{" "}
               <strong>Terima Tawaran</strong> jika sudah cocok.
             </div>
@@ -469,7 +469,7 @@ export default function WantedDetailPage() {
 
           {/* 4. Seller (bukan pemilik) */}
           {isSeller && !isOwner && (
-            <section className="mt-6 rounded-lg border border-indigo-200 bg-white p-6">
+            <section className="mt-6 rounded-lg border border-brand-border bg-white p-6">
               <h2 className="text-lg font-bold text-slate-900">
                 Tawarkan Barang
               </h2>
@@ -523,7 +523,7 @@ export default function WantedDetailPage() {
                         }))
                       }
                       placeholder="Contoh: 7.900.000 atau 7900000"
-                      className="w-full rounded-lg border border-slate-200 px-3.5 py-2 text-sm text-slate-800 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+                      className="w-full rounded-lg border border-slate-200 px-3.5 py-2 text-sm text-slate-800 outline-none focus:border-brand focus:ring-2 focus:ring-brand-soft"
                     />
                   </div>
 
@@ -539,7 +539,7 @@ export default function WantedDetailPage() {
                           product_id: e.target.value,
                         }))
                       }
-                      className="w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-700 outline-none focus:border-indigo-500"
+                      className="w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-700 outline-none focus:border-brand"
                     >
                       <option value="">-- Tanpa tautan produk katalog --</option>
                       {catalogProducts.map((item) => (
@@ -566,7 +566,7 @@ export default function WantedDetailPage() {
                       }))
                     }
                     placeholder="Jelaskan kondisi barang (baru/bekas mulus), kelengkapan dus/garansi, dan ketersediaan stok..."
-                    className="w-full rounded-lg border border-slate-200 px-3.5 py-2 text-sm text-slate-800 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+                    className="w-full rounded-lg border border-slate-200 px-3.5 py-2 text-sm text-slate-800 outline-none focus:border-brand focus:ring-2 focus:ring-brand-soft"
                   />
                 </div>
 
@@ -574,7 +574,7 @@ export default function WantedDetailPage() {
                   <button
                     type="submit"
                     disabled={submittingOffer}
-                    className="cursor-pointer rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
+                    className="cursor-pointer rounded-lg bg-brand px-5 py-2.5 text-sm font-semibold text-brand-ink transition hover:bg-brand-hover active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     {submittingOffer ? "Mengirim..." : "Kirim Penawaran"}
                   </button>
@@ -622,7 +622,7 @@ export default function WantedDetailPage() {
                   key={offer.id}
                   className={`rounded-lg border bg-white p-5 transition ${
                     offer.status === "accepted"
-                      ? "border-emerald-300 ring-1 ring-emerald-200"
+                      ? "border-brand ring-1 ring-brand-border"
                       : "border-slate-200"
                   }`}
                 >
@@ -630,7 +630,7 @@ export default function WantedDetailPage() {
                     <div>
                       <div className="flex flex-wrap items-center gap-2">
                         <span className="inline-flex items-center gap-1.5 text-sm font-bold text-slate-900">
-                          <FaStore className="text-xs text-indigo-600" />
+                          <FaStore className="text-xs text-brand-link" />
                           {displayShop}
                         </span>
                         {offer.shop_city && (
@@ -657,7 +657,7 @@ export default function WantedDetailPage() {
                       <span className="block text-[11px] font-medium text-slate-500">
                         Harga Penawaran
                       </span>
-                      <span className="text-lg font-bold text-indigo-700">
+                      <span className="text-lg font-bold text-brand-link">
                         {formatRupiah(offer.offered_price)}
                       </span>
                     </div>
@@ -672,7 +672,7 @@ export default function WantedDetailPage() {
                       {offer.product_id && (
                         <Link
                           to={`/product/${offer.product_id}`}
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-indigo-700 hover:bg-indigo-50"
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-brand-link hover:bg-brand-soft/60"
                         >
                           <FaBoxOpen className="text-[11px]" />
                           <span>
@@ -689,7 +689,7 @@ export default function WantedDetailPage() {
                         type="button"
                         disabled={acceptingOfferId !== null}
                         onClick={() => setConfirmAcceptOffer(offer)}
-                        className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-emerald-600 px-4 py-2 text-xs font-semibold text-white transition hover:bg-emerald-700 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
+                        className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-brand px-4 py-2 text-xs font-semibold text-brand-ink transition hover:bg-brand-hover active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
                       >
                         <FaCheck />
                         <span>
@@ -711,7 +711,7 @@ export default function WantedDetailPage() {
           role="dialog"
           aria-modal="true"
           aria-labelledby="modal-upgrade-seller-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-900/50 p-4"
+          className="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4"
         >
           <div className="w-full max-w-md rounded-lg border border-zinc-200 bg-white p-6 shadow-xl">
             <div className="mb-4 flex items-center justify-between">
@@ -751,7 +751,7 @@ export default function WantedDetailPage() {
                     }))
                   }
                   placeholder="Contoh: Toko Elektronik Nusantara"
-                  className="w-full rounded-lg border border-zinc-200 px-3.5 py-2 text-sm text-zinc-900 outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100"
+                  className="w-full rounded-lg border border-zinc-200 px-3.5 py-2 text-sm text-zinc-900 outline-none focus:border-brand focus:ring-2 focus:ring-brand-soft"
                 />
               </div>
 
@@ -770,7 +770,7 @@ export default function WantedDetailPage() {
                     }))
                   }
                   placeholder="Contoh: Surabaya"
-                  className="w-full rounded-lg border border-zinc-200 px-3.5 py-2 text-sm text-zinc-900 outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100"
+                  className="w-full rounded-lg border border-zinc-200 px-3.5 py-2 text-sm text-zinc-900 outline-none focus:border-brand focus:ring-2 focus:ring-brand-soft"
                 />
               </div>
 
@@ -786,7 +786,7 @@ export default function WantedDetailPage() {
                 <button
                   type="submit"
                   disabled={upgradingSeller}
-                  className="cursor-pointer rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-indigo-700 disabled:opacity-50"
+                  className="cursor-pointer rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-brand-ink transition hover:bg-brand-hover disabled:opacity-50"
                 >
                   {upgradingSeller ? "Menyimpan..." : "Aktifkan Sekarang"}
                 </button>

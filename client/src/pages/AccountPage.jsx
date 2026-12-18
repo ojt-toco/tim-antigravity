@@ -28,7 +28,7 @@ const OFFER_STATUS_BADGE = {
   },
   accepted: {
     label: "Diterima",
-    className: "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200",
+    className: "bg-brand-soft text-brand-ink ring-1 ring-brand-border",
   },
   rejected: {
     label: "Ditolak",
@@ -161,7 +161,7 @@ export default function AccountPage() {
       <section className="rounded-lg border border-zinc-200 bg-white p-6 sm:p-8">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="flex items-start gap-4">
-            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg bg-zinc-900 text-xl font-bold text-white">
+            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg bg-brand text-xl font-bold text-brand-ink">
               {(user.full_name || "U").charAt(0).toUpperCase()}
             </div>
 
@@ -173,7 +173,7 @@ export default function AccountPage() {
                 <span
                   className={`inline-flex items-center gap-1 rounded-full px-3 py-0.5 text-xs font-semibold ${
                     isSeller
-                      ? "bg-indigo-50 text-indigo-700 ring-1 ring-indigo-200"
+                      ? "bg-brand-soft text-brand-ink ring-1 ring-brand-border"
                       : "bg-zinc-100 text-zinc-700 ring-1 ring-zinc-200"
                   }`}
                 >
@@ -193,8 +193,8 @@ export default function AccountPage() {
 
               {isSeller && (
                 <div className="mt-3 flex flex-wrap items-center gap-3 text-xs text-zinc-700">
-                  <span className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-50 px-2.5 py-1 font-semibold text-indigo-900">
-                    <FaStore className="text-indigo-600" />
+                  <span className="inline-flex items-center gap-1.5 rounded-lg bg-brand-soft px-2.5 py-1 font-semibold text-brand-ink">
+                    <FaStore className="text-brand-link" />
                     {user.shop_name}
                   </span>
                   <span className="inline-flex items-center gap-1.5 rounded-lg bg-zinc-100 px-2.5 py-1 font-medium text-zinc-700">
@@ -218,13 +218,13 @@ export default function AccountPage() {
 
         {/* Upgrade Buyer -> Seller */}
         {!isSeller && (
-          <div className="mt-6 rounded-lg border border-indigo-200 bg-indigo-50/70 p-5">
+          <div className="mt-6 rounded-lg border border-brand-border bg-brand-soft/70 p-5">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
-                <h2 className="text-sm font-bold text-indigo-950">
+                <h2 className="text-sm font-bold text-brand-ink">
                   Ingin Menawarkan Barang di Papan Dicari?
                 </h2>
-                <p className="mt-1 text-xs text-indigo-800/80">
+                <p className="mt-1 text-xs text-brand-ink-muted">
                   Aktifkan mode penjual dengan mengisi nama toko dan kota agar Anda dapat mengajukan penawaran ke permintaan pembeli.
                 </p>
               </div>
@@ -232,7 +232,7 @@ export default function AccountPage() {
                 <button
                   type="button"
                   onClick={() => setShowUpgradeForm(true)}
-                  className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-xs font-semibold text-white transition hover:bg-indigo-700"
+                  className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-brand px-4 py-2 text-xs font-semibold text-brand-ink transition hover:bg-brand-hover"
                 >
                   <FaStore />
                   <span>Aktifkan Mode Penjual</span>
@@ -243,7 +243,7 @@ export default function AccountPage() {
             {showUpgradeForm && (
               <form
                 onSubmit={handleUpgradeSeller}
-                className="mt-4 grid gap-3 border-t border-indigo-200/70 pt-4 sm:grid-cols-3"
+                className="mt-4 grid gap-3 border-t border-brand-border pt-4 sm:grid-cols-3"
               >
                 <input
                   type="text"
@@ -256,7 +256,7 @@ export default function AccountPage() {
                     }))
                   }
                   placeholder="Nama Toko (mis. Gadget Nusantara)"
-                  className="rounded-lg border border-indigo-200 bg-white px-3.5 py-2 text-sm text-zinc-900 outline-none focus:border-indigo-600"
+                  className="rounded-lg border border-brand-border bg-white px-3.5 py-2 text-sm text-zinc-900 outline-none focus:border-brand"
                 />
                 <input
                   type="text"
@@ -269,13 +269,13 @@ export default function AccountPage() {
                     }))
                   }
                   placeholder="Kota (mis. Jakarta Selatan)"
-                  className="rounded-lg border border-indigo-200 bg-white px-3.5 py-2 text-sm text-zinc-900 outline-none focus:border-indigo-600"
+                  className="rounded-lg border border-brand-border bg-white px-3.5 py-2 text-sm text-zinc-900 outline-none focus:border-brand"
                 />
                 <div className="flex items-center gap-2">
                   <button
                     type="submit"
                     disabled={upgrading}
-                    className="flex-1 cursor-pointer rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-indigo-700 disabled:opacity-50"
+                    className="flex-1 cursor-pointer rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-brand-ink transition hover:bg-brand-hover disabled:opacity-50"
                   >
                     {upgrading ? "Menyimpan..." : "Simpan & Aktifkan"}
                   </button>
@@ -283,7 +283,7 @@ export default function AccountPage() {
                     type="button"
                     disabled={upgrading}
                     onClick={() => setShowUpgradeForm(false)}
-                    className="cursor-pointer rounded-lg border border-indigo-200 bg-white px-3 py-2 text-sm font-semibold text-zinc-600 hover:bg-zinc-50"
+                    className="cursor-pointer rounded-lg border border-brand-border bg-white px-3 py-2 text-sm font-semibold text-zinc-700 hover:bg-zinc-50"
                   >
                     Batal
                   </button>
@@ -303,7 +303,7 @@ export default function AccountPage() {
               onClick={() => setActiveTab("posts")}
               className={`inline-flex cursor-pointer items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition ${
                 activeTab === "posts"
-                  ? "bg-zinc-900 text-white"
+                  ? "bg-brand text-brand-ink"
                   : "text-zinc-600 hover:text-zinc-900"
               }`}
             >
@@ -315,7 +315,7 @@ export default function AccountPage() {
               onClick={() => setActiveTab("offers")}
               className={`inline-flex cursor-pointer items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition ${
                 activeTab === "offers"
-                  ? "bg-zinc-900 text-white"
+                  ? "bg-brand text-brand-ink"
                   : "text-zinc-600 hover:text-zinc-900"
               }`}
             >
@@ -326,7 +326,7 @@ export default function AccountPage() {
 
           <Link
             to="/papan-dicari"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-600 hover:underline"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-ink underline hover:text-brand-link"
           >
             <span>Lihat Papan Dicari</span>
             <FaArrowRight className="text-[10px]" />
@@ -360,7 +360,7 @@ export default function AccountPage() {
               </p>
               <Link
                 to="/papan-dicari"
-                className="mt-4 inline-flex items-center gap-2 rounded-lg bg-zinc-900 px-4 py-2 text-xs font-semibold text-white hover:bg-zinc-800"
+                className="mt-4 inline-flex items-center gap-2 rounded-lg bg-brand px-4 py-2 text-xs font-semibold text-brand-ink hover:bg-brand-hover"
               >
                 <span>Buka Papan Dicari</span>
               </Link>
@@ -373,7 +373,7 @@ export default function AccountPage() {
                   <Link
                     key={post.id}
                     to={`/papan-dicari/${post.id}`}
-                    className="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-zinc-200 bg-white p-5 transition hover:border-indigo-300"
+                    className="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-zinc-200 bg-white p-5 transition hover:border-brand-border"
                   >
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
@@ -385,7 +385,7 @@ export default function AccountPage() {
                           className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
                             isOpen
                               ? "bg-amber-50 text-amber-700 ring-1 ring-amber-200"
-                              : "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200"
+                              : "bg-brand-soft text-brand-ink ring-1 ring-brand-border"
                           }`}
                         >
                           {isOpen ? "Masih Dicari" : "Terpenuhi"}
@@ -407,7 +407,7 @@ export default function AccountPage() {
                     </div>
 
                     <div className="flex items-center gap-3">
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700">
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-soft px-3 py-1 text-xs font-semibold text-brand-ink">
                         <FaCommentDots />
                         {post.offer_count ?? 0} tawaran
                       </span>
@@ -431,7 +431,7 @@ export default function AccountPage() {
             </p>
             <Link
               to="/papan-dicari"
-              className="mt-4 inline-flex items-center gap-2 rounded-lg bg-zinc-900 px-4 py-2 text-xs font-semibold text-white hover:bg-zinc-800"
+              className="mt-4 inline-flex items-center gap-2 rounded-lg bg-brand px-4 py-2 text-xs font-semibold text-brand-ink hover:bg-brand-hover"
             >
               <span>Jelajahi Papan Dicari</span>
             </Link>
@@ -446,7 +446,7 @@ export default function AccountPage() {
                 <Link
                   key={offer.id}
                   to={`/papan-dicari/${offer.wanted_post_id}`}
-                  className="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-zinc-200 bg-white p-5 transition hover:border-indigo-300"
+                  className="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-zinc-200 bg-white p-5 transition hover:border-brand-border"
                 >
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
@@ -483,7 +483,7 @@ export default function AccountPage() {
                     <span className="block text-[11px] text-zinc-500">
                       Penawaran Anda
                     </span>
-                    <span className="text-base font-bold text-indigo-700">
+                    <span className="text-base font-bold text-brand-link">
                       {formatRupiah(offer.offered_price)}
                     </span>
                   </div>

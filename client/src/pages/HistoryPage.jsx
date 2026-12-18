@@ -195,7 +195,7 @@ export default function HistoryPage() {
               onClick={() => setActiveTab(tab.key)}
               className={`flex cursor-pointer items-center gap-2 rounded-md px-4 py-2 text-sm font-semibold transition-colors ${
                 isActive
-                  ? "bg-zinc-900 text-white"
+                  ? "bg-brand text-brand-ink"
                   : "text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900"
               }`}
             >
@@ -208,14 +208,14 @@ export default function HistoryPage() {
 
       {/* Notification Banner */}
       {notification && (
-        <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-brand-border bg-brand-soft px-4 py-3 text-sm text-brand-ink">
           <div className="flex items-center gap-2">
-            <FaCheckCircle className="shrink-0 text-emerald-600" />
+            <FaCheckCircle className="shrink-0 text-brand-link" />
             <span>{notification}</span>
           </div>
           <Link
             to="/cart"
-            className="font-semibold text-emerald-700 underline hover:text-emerald-900"
+            className="font-semibold text-brand-link underline hover:text-brand-ink"
           >
             Lihat keranjang →
           </Link>
@@ -255,7 +255,7 @@ export default function HistoryPage() {
           </p>
           <Link
             to="/"
-            className="mt-6 inline-block rounded-lg bg-zinc-900 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-zinc-800"
+            className="mt-6 inline-block rounded-lg bg-brand px-5 py-2.5 text-sm font-semibold text-brand-ink transition-colors hover:bg-brand-hover"
           >
             Jelajahi produk
           </Link>
@@ -302,7 +302,7 @@ export default function HistoryPage() {
                       to={`/product/${product.id}`}
                       className={isLoading ? "pointer-events-none" : ""}
                     >
-                      <h3 className="line-clamp-2 text-sm font-semibold text-slate-800 hover:text-indigo-600">
+                      <h3 className="line-clamp-2 text-sm font-semibold text-slate-800 hover:text-brand-link">
                         {product.title}
                       </h3>
                     </Link>
@@ -357,7 +357,7 @@ export default function HistoryPage() {
                           type="button"
                           disabled={isLoading}
                           onClick={() => handleBuyAgain(item)}
-                          className="flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-indigo-700 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
+                          className="flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-brand px-3 py-2 text-xs font-semibold text-brand-ink transition-colors hover:bg-brand-hover active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
                         >
                           <FaShoppingCart />
                           <span>Beli Lagi</span>
@@ -385,7 +385,7 @@ export default function HistoryPage() {
                             `"${product.title}" ditambahkan ke keranjang.`
                           );
                         }}
-                        className="flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-indigo-700 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
+                        className="flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-brand px-3 py-2 text-xs font-semibold text-brand-ink transition-colors hover:bg-brand-hover active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
                       >
                         <FaShoppingCart />
                         <span>+ Keranjang</span>

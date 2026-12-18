@@ -1,9 +1,24 @@
 @import "tailwindcss";
 
+@theme {
+  /* Token warna brand terpusat (toco.id palette) */
+  --color-brand: #FFD200;
+  --color-brand-hover: #F5C400;
+  --color-brand-soft: #FFF4BF;
+  --color-brand-border: #FDE047;
+  --color-brand-ink: #18181B;
+  --color-brand-ink-muted: #27272A;
+  --color-brand-link: #A16207;
+}
+
 @layer base {
   body {
     font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
+}
+
+.modal-backdrop {
+  background-color: rgb(24 24 27 / 0.5);
 }

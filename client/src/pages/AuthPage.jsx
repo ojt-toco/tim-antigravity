@@ -167,41 +167,41 @@ export default function AuthPage({ initialMode = "login" }) {
     <main className="mx-auto flex min-h-[calc(100vh-4rem)] max-w-5xl items-center justify-center px-4 py-10 sm:px-6">
       <div className="grid w-full overflow-hidden rounded-lg border border-zinc-200 bg-white lg:grid-cols-5">
         {/* Left Info Panel */}
-        <div className="flex flex-col justify-between bg-zinc-900 p-8 text-white lg:col-span-2">
+        <div className="flex flex-col justify-between bg-brand p-8 text-brand-ink lg:col-span-2">
           <div>
             <Link to="/" className="inline-flex items-center gap-2.5">
-              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-white text-sm font-bold text-zinc-900">
-                AS
+              <span className="inline-flex h-9 w-auto items-center justify-center whitespace-nowrap rounded-lg bg-white px-3 text-sm font-bold text-zinc-900">
+                Toco
               </span>
-              <span className="text-base font-bold tracking-tight">
-                Antigravity Shop
+              <span className="text-base font-bold tracking-tight text-brand-ink">
+                TOCO.ID
               </span>
             </Link>
 
-            <h1 className="mt-8 text-2xl font-bold leading-snug">
+            <h1 className="mt-8 text-2xl font-bold leading-snug text-brand-ink">
               {mode === "login"
                 ? "Masuk ke Akun Anda"
                 : "Daftar Akun Baru"}
             </h1>
-            <p className="mt-2.5 text-sm leading-relaxed text-zinc-300">
+            <p className="mt-2.5 text-sm leading-relaxed text-brand-ink-muted">
               {mode === "login"
                 ? "Akses Papan Dicari untuk memasang permintaan barang atau mengirim penawaran langsung sebagai penjual."
                 : "Pilih peran sebagai Buyer untuk mencari barang impian, atau Seller untuk menawarkan stok toko Anda."}
             </p>
           </div>
 
-          <div className="mt-8 space-y-3 border-t border-zinc-800 pt-6 text-xs text-zinc-300">
+          <div className="mt-8 space-y-3 border-t border-brand-ink/15 pt-6 text-xs text-brand-ink-muted">
             <div className="flex items-start gap-2.5">
-              <FaBullhorn className="mt-0.5 shrink-0 text-indigo-400" />
+              <FaBullhorn className="mt-0.5 shrink-0 text-brand-ink" />
               <span>
-                <strong className="text-white">Buyer</strong> dapat memasang
+                <strong className="text-brand-ink">Buyer</strong> dapat memasang
                 permintaan barang dan memilih penawaran terbaik.
               </span>
             </div>
             <div className="flex items-start gap-2.5">
-              <FaStore className="mt-0.5 shrink-0 text-emerald-400" />
+              <FaStore className="mt-0.5 shrink-0 text-brand-ink" />
               <span>
-                <strong className="text-white">Seller</strong> dapat membalas
+                <strong className="text-brand-ink">Seller</strong> dapat membalas
                 permintaan dengan nama toko dan harga penawaran.
               </span>
             </div>
@@ -217,7 +217,7 @@ export default function AuthPage({ initialMode = "login" }) {
               onClick={() => switchMode("login")}
               className={`cursor-pointer rounded-lg py-2 text-sm font-semibold transition ${
                 mode === "login"
-                  ? "bg-zinc-900 text-white"
+                  ? "bg-brand text-brand-ink"
                   : "text-zinc-600 hover:text-zinc-900"
               }`}
             >
@@ -228,7 +228,7 @@ export default function AuthPage({ initialMode = "login" }) {
               onClick={() => switchMode("register")}
               className={`cursor-pointer rounded-lg py-2 text-sm font-semibold transition ${
                 mode === "register"
-                  ? "bg-zinc-900 text-white"
+                  ? "bg-brand text-brand-ink"
                   : "text-zinc-600 hover:text-zinc-900"
               }`}
             >
@@ -237,14 +237,14 @@ export default function AuthPage({ initialMode = "login" }) {
           </div>
 
           {searchParams.get("redirect") && (
-            <div className="mb-4 rounded-lg border border-indigo-200 bg-indigo-50 px-3.5 py-2.5 text-xs text-indigo-800">
+            <div className="mb-4 rounded-lg border border-brand-border bg-brand-soft px-3.5 py-2.5 text-xs text-brand-ink">
               Setelah berhasil, Anda akan diarahkan kembali ke{" "}
               <code className="font-semibold">{redirectTo}</code>.
             </div>
           )}
 
           {infoMsg && (
-            <div className="mb-4 rounded-lg border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-xs font-medium text-emerald-800">
+            <div className="mb-4 rounded-lg border border-brand-border bg-brand-soft px-3.5 py-2.5 text-xs font-medium text-brand-ink">
               {infoMsg}
             </div>
           )}
@@ -275,7 +275,7 @@ export default function AuthPage({ initialMode = "login" }) {
                       }))
                     }
                     placeholder="nama@email.com"
-                    className="w-full rounded-lg border border-zinc-200 py-2.5 pr-4 pl-9 text-sm text-zinc-900 outline-none transition focus:border-zinc-900 focus:ring-2 focus:ring-zinc-200"
+                    className="w-full rounded-lg border border-zinc-200 py-2.5 pr-4 pl-9 text-sm text-zinc-900 outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-soft"
                   />
                 </div>
               </div>
@@ -298,7 +298,7 @@ export default function AuthPage({ initialMode = "login" }) {
                       }))
                     }
                     placeholder="Masukkan kata sandi"
-                    className="w-full rounded-lg border border-zinc-200 py-2.5 pr-4 pl-9 text-sm text-zinc-900 outline-none transition focus:border-zinc-900 focus:ring-2 focus:ring-zinc-200"
+                    className="w-full rounded-lg border border-zinc-200 py-2.5 pr-4 pl-9 text-sm text-zinc-900 outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-soft"
                   />
                 </div>
               </div>
@@ -306,7 +306,7 @@ export default function AuthPage({ initialMode = "login" }) {
               <button
                 type="submit"
                 disabled={submitting}
-                className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-zinc-900 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-brand px-5 py-2.5 text-sm font-semibold text-brand-ink transition hover:bg-brand-hover disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <span>{submitting ? "Memproses..." : "Masuk Sekarang"}</span>
                 {!submitting && <FaArrowRight className="text-xs" />}
@@ -317,7 +317,7 @@ export default function AuthPage({ initialMode = "login" }) {
                 <button
                   type="button"
                   onClick={() => switchMode("register")}
-                  className="cursor-pointer font-semibold text-indigo-600 hover:underline"
+                  className="cursor-pointer font-semibold text-zinc-900 underline hover:text-amber-700"
                 >
                   Daftar di sini
                 </button>
@@ -340,7 +340,7 @@ export default function AuthPage({ initialMode = "login" }) {
                     }))
                   }
                   placeholder="Contoh: Budi Santoso"
-                  className="w-full rounded-lg border border-zinc-200 px-3.5 py-2.5 text-sm text-zinc-900 outline-none transition focus:border-zinc-900 focus:ring-2 focus:ring-zinc-200"
+                  className="w-full rounded-lg border border-zinc-200 px-3.5 py-2.5 text-sm text-zinc-900 outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-soft"
                 />
               </div>
 
@@ -361,7 +361,7 @@ export default function AuthPage({ initialMode = "login" }) {
                       }))
                     }
                     placeholder="nama@email.com"
-                    className="w-full rounded-lg border border-zinc-200 px-3.5 py-2.5 text-sm text-zinc-900 outline-none transition focus:border-zinc-900 focus:ring-2 focus:ring-zinc-200"
+                    className="w-full rounded-lg border border-zinc-200 px-3.5 py-2.5 text-sm text-zinc-900 outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-soft"
                   />
                 </div>
 
@@ -382,7 +382,7 @@ export default function AuthPage({ initialMode = "login" }) {
                       }))
                     }
                     placeholder="Minimal 6 karakter"
-                    className="w-full rounded-lg border border-zinc-200 px-3.5 py-2.5 text-sm text-zinc-900 outline-none transition focus:border-zinc-900 focus:ring-2 focus:ring-zinc-200"
+                    className="w-full rounded-lg border border-zinc-200 px-3.5 py-2.5 text-sm text-zinc-900 outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-soft"
                   />
                 </div>
               </div>
@@ -400,7 +400,7 @@ export default function AuthPage({ initialMode = "login" }) {
                     }
                     className={`flex cursor-pointer items-center gap-2.5 rounded-lg border p-3 text-left transition ${
                       registerForm.role === "buyer"
-                        ? "border-zinc-900 bg-zinc-900 text-white"
+                        ? "border-brand bg-brand text-brand-ink"
                         : "border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-50"
                     }`}
                   >
@@ -410,7 +410,7 @@ export default function AuthPage({ initialMode = "login" }) {
                       <span
                         className={`block text-[11px] ${
                           registerForm.role === "buyer"
-                            ? "text-zinc-300"
+                            ? "text-brand-ink-muted"
                             : "text-zinc-500"
                         }`}
                       >
@@ -426,7 +426,7 @@ export default function AuthPage({ initialMode = "login" }) {
                     }
                     className={`flex cursor-pointer items-center gap-2.5 rounded-lg border p-3 text-left transition ${
                       registerForm.role === "seller"
-                        ? "border-indigo-600 bg-indigo-600 text-white"
+                        ? "border-brand bg-brand text-brand-ink"
                         : "border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-50"
                     }`}
                   >
@@ -436,7 +436,7 @@ export default function AuthPage({ initialMode = "login" }) {
                       <span
                         className={`block text-[11px] ${
                           registerForm.role === "seller"
-                            ? "text-indigo-100"
+                            ? "text-brand-ink-muted"
                             : "text-zinc-500"
                         }`}
                       >
@@ -448,13 +448,13 @@ export default function AuthPage({ initialMode = "login" }) {
               </div>
 
               {registerForm.role === "seller" && (
-                <div className="grid gap-4 rounded-lg border border-indigo-200 bg-indigo-50/60 p-4 sm:grid-cols-2">
+                <div className="grid gap-4 rounded-lg border border-brand-border bg-brand-soft/60 p-4 sm:grid-cols-2">
                   <div>
-                    <label className="mb-1.5 block text-xs font-semibold text-indigo-950">
+                    <label className="mb-1.5 block text-xs font-semibold text-brand-ink">
                       Nama Toko *
                     </label>
                     <div className="relative">
-                      <FaStore className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-xs text-indigo-500" />
+                      <FaStore className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-xs text-brand-link" />
                       <input
                         type="text"
                         required
@@ -466,17 +466,17 @@ export default function AuthPage({ initialMode = "login" }) {
                           }))
                         }
                         placeholder="Contoh: Kamera Jaya Store"
-                        className="w-full rounded-lg border border-indigo-200 bg-white py-2 pr-3 pl-8 text-sm text-zinc-900 outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100"
+                        className="w-full rounded-lg border border-brand-border bg-white py-2 pr-3 pl-8 text-sm text-zinc-900 outline-none focus:border-brand focus:ring-2 focus:ring-brand-soft"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="mb-1.5 block text-xs font-semibold text-indigo-950">
+                    <label className="mb-1.5 block text-xs font-semibold text-brand-ink">
                       Kota *
                     </label>
                     <div className="relative">
-                      <FaMapMarkerAlt className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-xs text-indigo-500" />
+                      <FaMapMarkerAlt className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-xs text-brand-link" />
                       <input
                         type="text"
                         required
@@ -488,7 +488,7 @@ export default function AuthPage({ initialMode = "login" }) {
                           }))
                         }
                         placeholder="Contoh: Bandung"
-                        className="w-full rounded-lg border border-indigo-200 bg-white py-2 pr-3 pl-8 text-sm text-zinc-900 outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100"
+                        className="w-full rounded-lg border border-brand-border bg-white py-2 pr-3 pl-8 text-sm text-zinc-900 outline-none focus:border-brand focus:ring-2 focus:ring-brand-soft"
                       />
                     </div>
                   </div>
@@ -498,7 +498,7 @@ export default function AuthPage({ initialMode = "login" }) {
               <button
                 type="submit"
                 disabled={submitting}
-                className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-zinc-900 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-brand px-5 py-2.5 text-sm font-semibold text-brand-ink transition hover:bg-brand-hover disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <FaUserPlus className="text-xs" />
                 <span>{submitting ? "Mendaftarkan..." : "Buat Akun"}</span>
@@ -509,7 +509,7 @@ export default function AuthPage({ initialMode = "login" }) {
                 <button
                   type="button"
                   onClick={() => switchMode("login")}
-                  className="cursor-pointer font-semibold text-indigo-600 hover:underline"
+                  className="cursor-pointer font-semibold text-zinc-900 underline hover:text-amber-700"
                 >
                   Masuk di sini
                 </button>

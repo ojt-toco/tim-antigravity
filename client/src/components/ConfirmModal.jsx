@@ -16,19 +16,19 @@ export default function ConfirmModal({
   const confirmBtnClass =
     variant === "danger"
       ? "bg-red-600 hover:bg-red-700 text-white"
-      : "bg-zinc-900 hover:bg-zinc-800 text-white";
+      : "bg-brand hover:bg-brand-hover text-brand-ink";
 
   const iconBgClass =
     variant === "danger"
       ? "bg-red-50 text-red-600"
-      : "bg-indigo-50 text-indigo-600";
+      : "bg-brand-soft text-brand-ink";
 
   return (
     <div
       role="dialog"
       aria-modal="true"
       aria-labelledby="confirm-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-900/50 p-4"
+      className="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4"
     >
       <div className="w-full max-w-md rounded-lg border border-zinc-200 bg-white p-6 shadow-lg">
         <div className="flex items-start justify-between gap-3">

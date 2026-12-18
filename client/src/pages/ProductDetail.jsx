@@ -61,7 +61,7 @@ export default function ProductDetail() {
           <p className="text-sm font-medium">{error || "Produk tidak ditemukan."}</p>
           <Link
             to="/"
-            className="mt-4 inline-block rounded-lg bg-zinc-900 px-4 py-2 text-sm font-semibold text-white hover:bg-zinc-800"
+            className="mt-4 inline-block rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-brand-ink hover:bg-brand-hover"
           >
             Kembali ke beranda
           </Link>
@@ -160,10 +160,10 @@ export default function ProductDetail() {
             <button
               type="button"
               onClick={handleAddToCart}
-              className={`inline-flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-lg px-6 py-3 text-sm font-semibold text-white transition-colors active:scale-95 ${
+              className={`inline-flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-lg px-6 py-3 text-sm font-semibold text-brand-ink transition-colors active:scale-95 ${
                 added
-                  ? "bg-emerald-600 hover:bg-emerald-700"
-                  : "bg-zinc-900 hover:bg-zinc-800"
+                  ? "bg-brand-soft ring-1 ring-brand-border hover:bg-brand"
+                  : "bg-brand hover:bg-brand-hover"
               }`}
             >
               {added ? (

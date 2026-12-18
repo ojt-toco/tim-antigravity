@@ -10,9 +10,9 @@ const ToastContext = createContext(null);
 
 const TOAST_STYLES = {
   success: {
-    container: "border-emerald-200 bg-emerald-50 text-emerald-900",
+    container: "border-brand-border bg-brand-soft text-brand-ink",
     icon: FaCheckCircle,
-    iconClass: "text-emerald-600",
+    iconClass: "text-brand-ink",
   },
   error: {
     container: "border-red-200 bg-red-50 text-red-900",
@@ -22,7 +22,7 @@ const TOAST_STYLES = {
   info: {
     container: "border-zinc-200 bg-white text-zinc-900",
     icon: FaInfoCircle,
-    iconClass: "text-indigo-600",
+    iconClass: "text-brand-link",
   },
 };
 

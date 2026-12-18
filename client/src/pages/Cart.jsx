@@ -27,20 +27,20 @@ export default function Cart() {
   if (checkedOut) {
     return (
       <main className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
-        <div className="rounded-lg border border-emerald-200 bg-white p-8 text-left">
-          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-100 text-lg text-emerald-700">
+        <div className="rounded-lg border border-brand-border bg-white p-8 text-left">
+          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-brand-soft text-lg text-brand-ink">
             ✓
           </div>
           <h1 className="mt-4 text-2xl font-bold text-zinc-900">
             Pesanan berhasil!
           </h1>
           <p className="mt-2 text-sm text-zinc-600">
-            Terima kasih telah berbelanja di Antigravity Shop. Pesananmu sedang
+            Terima kasih telah berbelanja di TOCO.ID. Pesananmu sedang
             diproses.
           </p>
           <Link
             to="/"
-            className="mt-6 inline-block rounded-lg bg-zinc-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-zinc-800"
+            className="mt-6 inline-block rounded-lg bg-brand px-5 py-2.5 text-sm font-semibold text-brand-ink hover:bg-brand-hover"
           >
             Lanjut belanja
           </Link>
@@ -61,7 +61,7 @@ export default function Cart() {
           </p>
           <Link
             to="/"
-            className="mt-6 inline-block rounded-lg bg-zinc-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-zinc-800"
+            className="mt-6 inline-block rounded-lg bg-brand px-5 py-2.5 text-sm font-semibold text-brand-ink hover:bg-brand-hover"
           >
             Mulai belanja
           </Link>
@@ -92,7 +92,7 @@ export default function Cart() {
               <div className="flex-1">
                 <Link
                   to={`/product/${item.id}`}
-                  className="line-clamp-1 font-semibold text-slate-800 hover:text-indigo-600"
+                  className="line-clamp-1 font-semibold text-slate-800 hover:text-brand-link"
                 >
                   {item.title}
                 </Link>
@@ -148,7 +148,7 @@ export default function Cart() {
             </div>
             <div className="flex justify-between">
               <span>Ongkos kirim</span>
-              <span className="font-semibold text-emerald-700">Gratis</span>
+              <span className="font-semibold text-brand-link">Gratis</span>
             </div>
           </div>
 
@@ -160,7 +160,7 @@ export default function Cart() {
           <button
             type="button"
             onClick={handleCheckout}
-            className="mt-6 w-full cursor-pointer rounded-lg bg-zinc-900 py-3 text-sm font-semibold text-white transition hover:bg-zinc-800 active:scale-95"
+            className="mt-6 w-full cursor-pointer rounded-lg bg-brand py-3 text-sm font-semibold text-brand-ink transition hover:bg-brand-hover active:scale-95"
           >
             Checkout sekarang
           </button>

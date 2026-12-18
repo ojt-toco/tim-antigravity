@@ -24,7 +24,7 @@ export default function Navbar() {
   const navLinkClass = ({ isActive }) =>
     `relative flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm font-medium transition-colors ${
       isActive
-        ? "bg-zinc-900 text-white"
+        ? "bg-brand text-brand-ink font-semibold"
         : "text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900"
     }`;
 
@@ -38,11 +38,11 @@ export default function Navbar() {
     <header className="sticky top-0 z-50 border-b border-zinc-200 bg-white">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
         <Link to="/" className="flex shrink-0 items-center gap-2.5">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-zinc-900 text-sm font-bold tracking-tight text-white">
-            AS
+          <span className="inline-flex h-8 w-auto items-center justify-center whitespace-nowrap rounded-lg bg-brand px-2.5 text-sm font-bold tracking-tight text-zinc-900">
+            Toco
           </span>
           <span className="hidden text-base font-bold tracking-tight text-zinc-900 md:inline">
-            Antigravity Shop
+            TOCO.ID
           </span>
         </Link>
 
@@ -82,7 +82,7 @@ export default function Navbar() {
             className={({ isActive }) =>
               `relative flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm font-medium transition-colors ${
                 isActive
-                  ? "bg-zinc-900 text-white"
+                  ? "bg-brand text-brand-ink font-semibold"
                   : "border border-zinc-200 bg-white text-zinc-800 hover:bg-zinc-100"
               }`
             }
@@ -107,7 +107,7 @@ export default function Navbar() {
                   <span
                     className={`hidden rounded-full px-1.5 py-0.5 text-[10px] font-bold uppercase md:inline ${
                       user?.role === "seller"
-                        ? "bg-indigo-100 text-indigo-700"
+                        ? "bg-brand-soft text-brand-ink ring-1 ring-brand-border"
                         : "bg-zinc-100 text-zinc-700"
                     }`}
                   >
@@ -130,8 +130,8 @@ export default function Navbar() {
                 className={({ isActive }) =>
                   `flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-semibold transition-colors ${
                     isActive
-                      ? "bg-zinc-900 text-white"
-                      : "bg-zinc-900 text-white hover:bg-zinc-800"
+                      ? "bg-brand text-brand-ink"
+                      : "bg-brand text-brand-ink hover:bg-brand-hover"
                   }`
                 }
               >
