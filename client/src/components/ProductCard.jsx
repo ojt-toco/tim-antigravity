@@ -4,6 +4,8 @@ import { FaArrowDown, FaBalanceScale, FaCheck } from "react-icons/fa";
 import { useCart } from "../context/CartContext";
 import { useCompare } from "../context/CompareContext";
 import { recordProductActivity } from "../services/historyService";
+import { formatRupiah } from "../utils/currency";
+import { FaShoppingCart } from "react-icons/fa";
 
 export default function ProductCard({ product }) {
   const { addToCart } = useCart();
@@ -34,12 +36,12 @@ export default function ProductCard({ product }) {
       <Link
         to={`/product/${product.id}`}
         onClick={handleRecordView}
-        className="relative flex h-52 items-center justify-center bg-white p-6"
+        className="relative flex h-44 items-center justify-center bg-white p-5 sm:h-52 sm:p-6"
       >
         <img
           src={product.image}
           alt={product.title}
-          className="max-h-40 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+          className="max-h-36 w-auto object-contain transition-transform duration-300 group-hover:scale-105 sm:max-h-40"
           loading="lazy"
         />
         <span className="absolute top-3 left-3 rounded-md bg-zinc-100 px-2 py-0.5 text-[11px] font-medium capitalize text-zinc-600">
@@ -75,15 +77,15 @@ export default function ProductCard({ product }) {
             {product.hasPriceDrop && product.originalPrice ? (
               <>
                 <span className="text-base font-bold leading-tight text-rose-600">
-                  ${product.price.toFixed(2)}
+                  {formatRupiah(product.price.toFixed(2))}
                 </span>
                 <span className="text-xs text-zinc-400 line-through">
-                  ${product.originalPrice.toFixed(2)}
+                  {formatRupiah(product.originalPrice.toFixed(2))}
                 </span>
               </>
             ) : (
               <span className="text-base font-bold text-zinc-900">
-                ${product.price.toFixed(2)}
+                {formatRupiah(product.price.toFixed(2))}
               </span>
             )}
           </div>
@@ -116,7 +118,7 @@ export default function ProductCard({ product }) {
                   <FaCheck className="text-[10px]" /> Ditambah
                 </>
               ) : (
-                "+ Keranjang"
+                <FaShoppingCart />
               )}
             </button>
           </div>

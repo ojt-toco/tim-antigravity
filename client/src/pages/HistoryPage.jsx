@@ -184,7 +184,7 @@ export default function HistoryPage() {
       </div>
 
       {/* Tab Navigation */}
-      <div className="mb-6 inline-flex rounded-lg border border-zinc-200 bg-white p-1">
+      <div className="mb-6 flex w-full rounded-lg border border-zinc-200 bg-white p-1 sm:inline-flex sm:w-auto">
         {TABS.map((tab) => {
           const Icon = tab.icon;
           const isActive = activeTab === tab.key;
@@ -193,7 +193,7 @@ export default function HistoryPage() {
               key={tab.key}
               type="button"
               onClick={() => setActiveTab(tab.key)}
-              className={`flex cursor-pointer items-center gap-2 rounded-md px-4 py-2 text-sm font-semibold transition-colors ${
+              className={`flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-md px-3 py-2 text-xs font-semibold transition-colors sm:flex-none sm:px-4 sm:text-sm ${
                 isActive
                   ? "bg-brand text-brand-ink"
                   : "text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900"

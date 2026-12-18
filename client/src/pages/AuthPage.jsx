@@ -164,13 +164,13 @@ export default function AuthPage({ initialMode = "login" }) {
   };
 
   return (
-    <main className="mx-auto flex min-h-[calc(100vh-4rem)] max-w-5xl items-center justify-center px-4 py-10 sm:px-6">
+    <main className="mx-auto flex min-h-[calc(100vh-4rem)] max-w-5xl items-center justify-center px-4 py-5 sm:px-6 sm:py-10">
       <div className="grid w-full overflow-hidden rounded-lg border border-zinc-200 bg-white lg:grid-cols-5">
         {/* Left Info Panel */}
-        <div className="flex flex-col justify-between bg-brand p-8 text-brand-ink lg:col-span-2">
+        <div className="flex flex-col justify-between bg-brand p-5 text-brand-ink sm:p-8 lg:col-span-2">
           <div>
             <Link to="/" className="inline-flex items-center gap-2.5">
-              <span className="inline-flex h-9 w-auto items-center justify-center whitespace-nowrap rounded-lg bg-white px-3 text-sm font-bold text-zinc-900">
+              <span className="inline-flex h-8 w-auto items-center justify-center whitespace-nowrap rounded-lg bg-white px-2.5 text-sm font-bold text-zinc-900 sm:h-9 sm:px-3">
                 Toco
               </span>
               <span className="text-base font-bold tracking-tight text-brand-ink">
@@ -178,19 +178,19 @@ export default function AuthPage({ initialMode = "login" }) {
               </span>
             </Link>
 
-            <h1 className="mt-8 text-2xl font-bold leading-snug text-brand-ink">
+            <h1 className="mt-5 text-xl font-bold leading-snug text-brand-ink sm:mt-8 sm:text-2xl">
               {mode === "login"
-                ? "Masuk ke Akun Anda"
-                : "Daftar Akun Baru"}
+                ? "Masuk ke akun Anda"
+                : "Daftar akun baru"}
             </h1>
-            <p className="mt-2.5 text-sm leading-relaxed text-brand-ink-muted">
+            <p className="mt-2 text-xs leading-relaxed text-brand-ink-muted sm:mt-2.5 sm:text-sm">
               {mode === "login"
                 ? "Akses Papan Dicari untuk memasang permintaan barang atau mengirim penawaran langsung sebagai penjual."
                 : "Pilih peran sebagai Buyer untuk mencari barang impian, atau Seller untuk menawarkan stok toko Anda."}
             </p>
           </div>
 
-          <div className="mt-8 space-y-3 border-t border-brand-ink/15 pt-6 text-xs text-brand-ink-muted">
+          <div className="mt-6 hidden space-y-3 border-t border-brand-ink/15 pt-6 text-xs text-brand-ink-muted sm:block lg:mt-8">
             <div className="flex items-start gap-2.5">
               <FaBullhorn className="mt-0.5 shrink-0 text-brand-ink" />
               <span>

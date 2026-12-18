@@ -72,7 +72,7 @@ export default function ProductDetail() {
 
   return (
     <main className="mx-auto max-w-5xl px-4 py-6 sm:px-6 sm:py-8">
-      <nav aria-label="Breadcrumb" className="mb-5 flex items-center gap-2 text-xs text-zinc-500">
+      <nav aria-label="Breadcrumb" className="mb-5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-zinc-500">
         <Link to="/" className="font-medium hover:text-zinc-900">
           Beranda
         </Link>
@@ -84,12 +84,12 @@ export default function ProductDetail() {
         </span>
       </nav>
 
-      <div className="grid gap-8 rounded-lg border border-zinc-200 bg-white p-6 md:grid-cols-2 md:p-8">
-        <div className="group flex items-center justify-center overflow-hidden rounded-lg border border-zinc-200 bg-[#FAFAF9] p-8">
+      <div className="grid gap-6 rounded-lg border border-zinc-200 bg-white p-4 sm:p-6 md:grid-cols-2 md:gap-8 md:p-8">
+        <div className="group flex items-center justify-center overflow-hidden rounded-lg border border-zinc-200 bg-[#FAFAF9] p-6 sm:p-8">
           <img
             src={product.image}
             alt={product.title}
-            className="max-h-80 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+            className="max-h-64 w-auto object-contain transition-transform duration-300 group-hover:scale-105 sm:max-h-80"
           />
         </div>
 

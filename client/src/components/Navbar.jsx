@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { useCart } from "../context/CartContext";
 import { useCompare } from "../context/CompareContext";
@@ -5,11 +6,13 @@ import { useAuth } from "../context/AuthContext";
 import { useToast } from "../context/ToastContext";
 import {
   FaBalanceScale,
+  FaBars,
   FaBullhorn,
   FaHistory,
   FaShoppingCart,
   FaSignInAlt,
   FaSignOutAlt,
+  FaTimes,
   FaUserCircle,
   FaWallet,
 } from "react-icons/fa";
@@ -20,6 +23,7 @@ export default function Navbar() {
   const { user, isAuthenticated, logout } = useAuth();
   const { showToast } = useToast();
   const navigate = useNavigate();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navLinkClass = ({ isActive }) =>
     `relative flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm font-medium transition-colors ${
@@ -28,7 +32,17 @@ export default function Navbar() {
         : "text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900"
     }`;
 
+  const mobileNavLinkClass = ({ isActive }) =>
+    `flex items-center justify-between rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
+      isActive
+        ? "bg-brand text-brand-ink font-semibold"
+        : "text-zinc-700 hover:bg-zinc-100 hover:text-zinc-900"
+    }`;
+
+  const closeMobileMenu = () => setMobileMenuOpen(false);
+
   const handleLogout = async () => {
+    closeMobileMenu();
     await logout();
     showToast("Berhasil keluar dari akun.", "info");
     navigate("/papan-dicari");
@@ -37,23 +51,28 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 border-b border-zinc-200 bg-white">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
-        <Link to="/" className="flex shrink-0 items-center gap-2.5">
+        <Link
+          to="/"
+          onClick={closeMobileMenu}
+          className="flex shrink-0 items-center gap-2.5"
+        >
           <span className="inline-flex h-8 w-auto items-center justify-center whitespace-nowrap rounded-lg bg-brand px-2.5 text-sm font-bold tracking-tight text-zinc-900">
             Toco
           </span>
-          <span className="hidden text-base font-bold tracking-tight text-zinc-900 md:inline">
+          <span className="text-base font-bold tracking-tight text-zinc-900">
             TOCO.ID
           </span>
         </Link>
 
-        <nav className="flex flex-wrap items-center justify-end gap-1 sm:gap-1.5">
+        {/* Desktop Navigation */}
+        <nav className="hidden items-center gap-1.5 md:flex">
           <NavLink to="/" end className={navLinkClass}>
             <span>Produk</span>
           </NavLink>
 
           <NavLink to="/compare" className={navLinkClass}>
             <FaBalanceScale className="text-xs" />
-            <span className="hidden sm:inline">Bandingkan</span>
+            <span>Bandingkan</span>
             {compareItems.length > 0 && (
               <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-rose-600 px-1 text-[11px] font-bold text-white tabular-nums">
                 {compareItems.length}
@@ -63,17 +82,17 @@ export default function Navbar() {
 
           <NavLink to="/paket" aria-label="Paket Budget" className={navLinkClass}>
             <FaWallet className="text-xs" />
-            <span className="hidden sm:inline">Paket Budget</span>
+            <span>Paket budget</span>
           </NavLink>
 
           <NavLink to="/papan-dicari" className={navLinkClass}>
             <FaBullhorn className="text-xs" />
-            <span className="hidden sm:inline">Papan dicari</span>
+            <span>Papan dicari</span>
           </NavLink>
 
           <NavLink to="/riwayat" className={navLinkClass}>
             <FaHistory className="text-xs" />
-            <span className="hidden sm:inline">Riwayat</span>
+            <span>Riwayat</span>
           </NavLink>
 
           <NavLink
@@ -101,11 +120,11 @@ export default function Navbar() {
               <>
                 <NavLink to="/akun" className={navLinkClass}>
                   <FaUserCircle className="text-sm" />
-                  <span className="hidden max-w-28 truncate sm:inline">
-                    {user?.full_name || "Akun Saya"}
+                  <span className="max-w-28 truncate">
+                    {user?.full_name || "Akun saya"}
                   </span>
                   <span
-                    className={`hidden rounded-full px-1.5 py-0.5 text-[10px] font-bold uppercase md:inline ${
+                    className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold uppercase ${
                       user?.role === "seller"
                         ? "bg-brand-soft text-brand-ink ring-1 ring-brand-border"
                         : "bg-zinc-100 text-zinc-700"
@@ -121,7 +140,7 @@ export default function Navbar() {
                   className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-2.5 py-1.5 text-sm font-medium text-zinc-700 transition hover:bg-zinc-100"
                 >
                   <FaSignOutAlt className="text-xs" />
-                  <span className="hidden md:inline">Keluar</span>
+                  <span>Keluar</span>
                 </button>
               </>
             ) : (
@@ -141,7 +160,157 @@ export default function Navbar() {
             )}
           </div>
         </nav>
+
+        {/* Mobile Actions */}
+        <div className="flex items-center gap-2 md:hidden">
+          <NavLink
+            to="/cart"
+            onClick={closeMobileMenu}
+            aria-label="Keranjang Belanja"
+            className={({ isActive }) =>
+              `relative flex h-9 items-center gap-1.5 rounded-lg px-2.5 text-sm font-medium transition-colors ${
+                isActive
+                  ? "bg-brand text-brand-ink font-semibold"
+                  : "border border-zinc-200 bg-white text-zinc-800"
+              }`
+            }
+          >
+            <FaShoppingCart className="text-sm" />
+            {totalItems > 0 && (
+              <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-rose-600 px-1 text-[11px] font-bold text-white tabular-nums">
+                {totalItems}
+              </span>
+            )}
+          </NavLink>
+
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            aria-label={mobileMenuOpen ? "Tutup menu" : "Buka menu"}
+            aria-expanded={mobileMenuOpen}
+            className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-700 transition-colors hover:bg-zinc-100"
+          >
+            {mobileMenuOpen ? (
+              <FaTimes className="text-sm" />
+            ) : (
+              <FaBars className="text-sm" />
+            )}
+          </button>
+        </div>
       </div>
+
+      {/* Mobile Dropdown Menu */}
+      {mobileMenuOpen && (
+        <nav
+          aria-label="Navigasi mobile"
+          className="border-t border-zinc-200 bg-white px-4 py-3 md:hidden"
+        >
+          <div className="flex flex-col gap-1">
+            <NavLink
+              to="/"
+              end
+              onClick={closeMobileMenu}
+              className={mobileNavLinkClass}
+            >
+              <span>Produk</span>
+            </NavLink>
+
+            <NavLink
+              to="/compare"
+              onClick={closeMobileMenu}
+              className={mobileNavLinkClass}
+            >
+              <span className="flex items-center gap-2">
+                <FaBalanceScale className="text-xs" />
+                Bandingkan
+              </span>
+              {compareItems.length > 0 && (
+                <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-rose-600 px-1.5 text-xs font-bold text-white tabular-nums">
+                  {compareItems.length}
+                </span>
+              )}
+            </NavLink>
+
+            <NavLink
+              to="/paket"
+              onClick={closeMobileMenu}
+              className={mobileNavLinkClass}
+            >
+              <span className="flex items-center gap-2">
+                <FaWallet className="text-xs" />
+                Paket budget
+              </span>
+            </NavLink>
+
+            <NavLink
+              to="/papan-dicari"
+              onClick={closeMobileMenu}
+              className={mobileNavLinkClass}
+            >
+              <span className="flex items-center gap-2">
+                <FaBullhorn className="text-xs" />
+                Papan dicari
+              </span>
+            </NavLink>
+
+            <NavLink
+              to="/riwayat"
+              onClick={closeMobileMenu}
+              className={mobileNavLinkClass}
+            >
+              <span className="flex items-center gap-2">
+                <FaHistory className="text-xs" />
+                Riwayat
+              </span>
+            </NavLink>
+          </div>
+
+          <div className="mt-3 border-t border-zinc-200 pt-3">
+            {isAuthenticated ? (
+              <div className="flex flex-col gap-1.5">
+                <NavLink
+                  to="/akun"
+                  onClick={closeMobileMenu}
+                  className={mobileNavLinkClass}
+                >
+                  <span className="flex items-center gap-2">
+                    <FaUserCircle className="text-sm" />
+                    <span className="truncate">
+                      {user?.full_name || "Akun saya"}
+                    </span>
+                  </span>
+                  <span
+                    className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase ${
+                      user?.role === "seller"
+                        ? "bg-brand-soft text-brand-ink ring-1 ring-brand-border"
+                        : "bg-zinc-100 text-zinc-700"
+                    }`}
+                  >
+                    {user?.role === "seller" ? "Seller" : "Buyer"}
+                  </span>
+                </NavLink>
+                <button
+                  type="button"
+                  onClick={handleLogout}
+                  className="flex w-full cursor-pointer items-center gap-2 rounded-lg border border-zinc-200 bg-white px-3 py-2.5 text-left text-sm font-medium text-zinc-700 transition hover:bg-zinc-100"
+                >
+                  <FaSignOutAlt className="text-xs" />
+                  <span>Keluar</span>
+                </button>
+              </div>
+            ) : (
+              <NavLink
+                to="/login"
+                onClick={closeMobileMenu}
+                className="flex w-full items-center justify-center gap-2 rounded-lg bg-brand px-3 py-2.5 text-sm font-semibold text-brand-ink transition-colors hover:bg-brand-hover"
+              >
+                <FaSignInAlt className="text-xs" />
+                <span>Masuk / Daftar</span>
+              </NavLink>
+            )}
+          </div>
+        </nav>
+      )}
     </header>
   );
 }
