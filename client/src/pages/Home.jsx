@@ -101,7 +101,7 @@ export default function Home() {
     <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
       {!loading && <PriceDropAlert products={priceDropProducts} />}
 
-      <section className="mb-6 flex flex-col justify-between gap-4 rounded-lg border border-zinc-800 bg-zinc-900 px-6 py-7 text-white sm:flex-row sm:items-end sm:px-8">
+      <section className="mb-5 flex flex-col justify-between gap-4 rounded-lg border border-zinc-800 bg-zinc-900 px-5 py-6 text-white sm:mb-6 sm:flex-row sm:items-end sm:px-8 sm:py-7">
         <div>
           <p className="text-xs font-semibold tracking-wider text-zinc-400 uppercase">
             Katalog pilihan
@@ -168,11 +168,11 @@ export default function Home() {
         </select>
       </section>
 
-      <section className="mb-6 flex flex-wrap items-center gap-2">
+      <section className="mb-5 flex flex-nowrap items-center gap-2 overflow-x-auto pb-1 sm:mb-6 sm:flex-wrap sm:overflow-visible sm:pb-0">
         <button
           type="button"
           onClick={() => setSelectedCategory("all")}
-          className={`cursor-pointer rounded-lg px-3.5 py-1.5 text-xs font-semibold capitalize transition ${
+          className={`shrink-0 cursor-pointer rounded-lg px-3.5 py-1.5 text-xs font-semibold capitalize transition ${
             selectedCategory === "all" && !onlyPriceDrops
               ? "bg-zinc-900 text-white"
               : "bg-white text-zinc-600 ring-1 ring-zinc-200 hover:bg-zinc-50"
@@ -185,7 +185,7 @@ export default function Home() {
           <button
             type="button"
             onClick={() => setOnlyPriceDrops((prev) => !prev)}
-            className={`cursor-pointer rounded-lg px-3.5 py-1.5 text-xs font-semibold transition ${
+            className={`shrink-0 cursor-pointer rounded-lg px-3.5 py-1.5 text-xs font-semibold transition ${
               onlyPriceDrops
                 ? "bg-rose-600 text-white"
                 : "bg-rose-50 text-rose-700 ring-1 ring-rose-200 hover:bg-rose-100"
@@ -200,7 +200,7 @@ export default function Home() {
             key={cat}
             type="button"
             onClick={() => setSelectedCategory(cat)}
-            className={`cursor-pointer rounded-lg px-3.5 py-1.5 text-xs font-semibold capitalize transition ${
+            className={`shrink-0 cursor-pointer rounded-lg px-3.5 py-1.5 text-xs font-semibold capitalize transition ${
               selectedCategory === cat
                 ? "bg-zinc-900 text-white"
                 : "bg-white text-zinc-600 ring-1 ring-zinc-200 hover:bg-zinc-50"
