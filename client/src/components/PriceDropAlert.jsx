@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { FaArrowDown, FaChevronDown, FaChevronUp } from "react-icons/fa";
+import { formatRupiah } from "../utils/currency";
 
 export default function PriceDropAlert({ products }) {
   const [expanded, setExpanded] = useState(true);
@@ -71,12 +72,12 @@ export default function PriceDropAlert({ products }) {
                 <h3 className="line-clamp-2 text-xs font-semibold leading-snug text-zinc-800 group-hover:text-rose-600">
                   {product.title}
                 </h3>
-                <div className="mt-1.5 flex items-baseline gap-1.5 tabular-nums">
+                <div className="mt-1.5 flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5 tabular-nums">
                   <span className="text-sm font-bold text-rose-600">
-                    ${product.price.toFixed(2)}
+                    {formatRupiah(product.price)}
                   </span>
                   <span className="text-xs text-zinc-400 line-through">
-                    ${product.originalPrice.toFixed(2)}
+                    {formatRupiah(product.originalPrice)}
                   </span>
                 </div>
               </div>
