@@ -148,7 +148,7 @@ export default function AccountPage() {
   if (authLoading || (!isAuthenticated && !user)) {
     return (
       <main className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
-        <div className="h-48 animate-pulse rounded-2xl border border-zinc-200 bg-white p-6" />
+        <div className="h-48 animate-pulse rounded-lg border border-zinc-200 bg-white p-6" />
       </main>
     );
   }
@@ -158,10 +158,10 @@ export default function AccountPage() {
   return (
     <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
       {/* Profile Card */}
-      <section className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-xs sm:p-8">
+      <section className="rounded-lg border border-zinc-200 bg-white p-6 sm:p-8">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="flex items-start gap-4">
-            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-zinc-900 text-xl font-bold text-white">
+            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg bg-zinc-900 text-xl font-bold text-white">
               {(user.full_name || "U").charAt(0).toUpperCase()}
             </div>
 
@@ -209,7 +209,7 @@ export default function AccountPage() {
           <button
             type="button"
             onClick={handleLogout}
-            className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-zinc-200 bg-white px-4 py-2 text-xs font-semibold text-zinc-700 transition hover:bg-zinc-100"
+            className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-zinc-200 bg-white px-4 py-2 text-xs font-semibold text-zinc-700 transition hover:bg-zinc-100"
           >
             <FaSignOutAlt />
             <span>Keluar</span>
@@ -218,7 +218,7 @@ export default function AccountPage() {
 
         {/* Upgrade Buyer -> Seller */}
         {!isSeller && (
-          <div className="mt-6 rounded-2xl border border-indigo-200 bg-indigo-50/70 p-5">
+          <div className="mt-6 rounded-lg border border-indigo-200 bg-indigo-50/70 p-5">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
                 <h2 className="text-sm font-bold text-indigo-950">
@@ -232,7 +232,7 @@ export default function AccountPage() {
                 <button
                   type="button"
                   onClick={() => setShowUpgradeForm(true)}
-                  className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white transition hover:bg-indigo-700"
+                  className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-xs font-semibold text-white transition hover:bg-indigo-700"
                 >
                   <FaStore />
                   <span>Aktifkan Mode Penjual</span>
@@ -256,7 +256,7 @@ export default function AccountPage() {
                     }))
                   }
                   placeholder="Nama Toko (mis. Gadget Nusantara)"
-                  className="rounded-xl border border-indigo-200 bg-white px-3.5 py-2 text-sm text-zinc-900 outline-none focus:border-indigo-600"
+                  className="rounded-lg border border-indigo-200 bg-white px-3.5 py-2 text-sm text-zinc-900 outline-none focus:border-indigo-600"
                 />
                 <input
                   type="text"
@@ -269,13 +269,13 @@ export default function AccountPage() {
                     }))
                   }
                   placeholder="Kota (mis. Jakarta Selatan)"
-                  className="rounded-xl border border-indigo-200 bg-white px-3.5 py-2 text-sm text-zinc-900 outline-none focus:border-indigo-600"
+                  className="rounded-lg border border-indigo-200 bg-white px-3.5 py-2 text-sm text-zinc-900 outline-none focus:border-indigo-600"
                 />
                 <div className="flex items-center gap-2">
                   <button
                     type="submit"
                     disabled={upgrading}
-                    className="flex-1 cursor-pointer rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-indigo-700 disabled:opacity-50"
+                    className="flex-1 cursor-pointer rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-indigo-700 disabled:opacity-50"
                   >
                     {upgrading ? "Menyimpan..." : "Simpan & Aktifkan"}
                   </button>
@@ -283,7 +283,7 @@ export default function AccountPage() {
                     type="button"
                     disabled={upgrading}
                     onClick={() => setShowUpgradeForm(false)}
-                    className="cursor-pointer rounded-xl border border-indigo-200 bg-white px-3 py-2 text-sm font-semibold text-zinc-600 hover:bg-zinc-50"
+                    className="cursor-pointer rounded-lg border border-indigo-200 bg-white px-3 py-2 text-sm font-semibold text-zinc-600 hover:bg-zinc-50"
                   >
                     Batal
                   </button>
@@ -297,7 +297,7 @@ export default function AccountPage() {
       {/* Tabs */}
       <section className="mt-8">
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-          <div className="inline-flex rounded-xl border border-zinc-200 bg-white p-1">
+          <div className="inline-flex rounded-lg border border-zinc-200 bg-white p-1">
             <button
               type="button"
               onClick={() => setActiveTab("posts")}
@@ -334,7 +334,7 @@ export default function AccountPage() {
         </div>
 
         {dataError && (
-          <div className="mb-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+          <div className="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
             {dataError}
           </div>
         )}
@@ -344,13 +344,13 @@ export default function AccountPage() {
             {[1, 2, 3].map((idx) => (
               <div
                 key={idx}
-                className="h-24 animate-pulse rounded-2xl border border-zinc-200 bg-white p-5"
+                className="h-24 animate-pulse rounded-lg border border-zinc-200 bg-white p-5"
               />
             ))}
           </div>
         ) : activeTab === "posts" ? (
           myPosts.length === 0 ? (
-            <div className="rounded-2xl border border-zinc-200 bg-white px-6 py-12 text-center">
+            <div className="rounded-lg border border-zinc-200 bg-white px-6 py-12 text-left">
               <FaBullhorn className="mx-auto text-2xl text-zinc-400" />
               <p className="mt-3 text-sm font-semibold text-zinc-800">
                 Belum ada permintaan barang dicari
@@ -360,7 +360,7 @@ export default function AccountPage() {
               </p>
               <Link
                 to="/papan-dicari"
-                className="mt-4 inline-flex items-center gap-2 rounded-xl bg-zinc-900 px-4 py-2 text-xs font-semibold text-white hover:bg-zinc-800"
+                className="mt-4 inline-flex items-center gap-2 rounded-lg bg-zinc-900 px-4 py-2 text-xs font-semibold text-white hover:bg-zinc-800"
               >
                 <span>Buka Papan Dicari</span>
               </Link>
@@ -373,7 +373,7 @@ export default function AccountPage() {
                   <Link
                     key={post.id}
                     to={`/papan-dicari/${post.id}`}
-                    className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-zinc-200 bg-white p-5 transition hover:border-indigo-300 hover:shadow-xs"
+                    className="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-zinc-200 bg-white p-5 transition hover:border-indigo-300"
                   >
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
@@ -419,7 +419,7 @@ export default function AccountPage() {
             </div>
           )
         ) : myOffers.length === 0 ? (
-          <div className="rounded-2xl border border-zinc-200 bg-white px-6 py-12 text-center">
+          <div className="rounded-lg border border-zinc-200 bg-white px-6 py-12 text-left">
             <FaStore className="mx-auto text-2xl text-zinc-400" />
             <p className="mt-3 text-sm font-semibold text-zinc-800">
               Belum ada tawaran yang dikirim
@@ -431,7 +431,7 @@ export default function AccountPage() {
             </p>
             <Link
               to="/papan-dicari"
-              className="mt-4 inline-flex items-center gap-2 rounded-xl bg-zinc-900 px-4 py-2 text-xs font-semibold text-white hover:bg-zinc-800"
+              className="mt-4 inline-flex items-center gap-2 rounded-lg bg-zinc-900 px-4 py-2 text-xs font-semibold text-white hover:bg-zinc-800"
             >
               <span>Jelajahi Papan Dicari</span>
             </Link>
@@ -446,7 +446,7 @@ export default function AccountPage() {
                 <Link
                   key={offer.id}
                   to={`/papan-dicari/${offer.wanted_post_id}`}
-                  className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-zinc-200 bg-white p-5 transition hover:border-indigo-300 hover:shadow-xs"
+                  className="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-zinc-200 bg-white p-5 transition hover:border-indigo-300"
                 >
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">

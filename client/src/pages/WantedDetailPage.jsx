@@ -258,7 +258,7 @@ export default function WantedDetailPage() {
   if (loading) {
     return (
       <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
-        <div className="h-72 animate-pulse rounded-2xl border border-slate-200 bg-white p-8" />
+        <div className="h-72 animate-pulse rounded-lg border border-slate-200 bg-white p-8" />
       </main>
     );
   }
@@ -266,11 +266,11 @@ export default function WantedDetailPage() {
   if (error || !post) {
     return (
       <main className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
-        <div className="rounded-2xl border border-red-200 bg-red-50 p-8 text-center text-red-700">
+        <div className="rounded-lg border border-red-200 bg-red-50 p-8 text-left text-red-700">
           <p className="font-medium">{error || "Postingan tidak ditemukan."}</p>
           <Link
             to="/papan-dicari"
-            className="mt-4 inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
+            className="mt-4 inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
           >
             <FaArrowLeft className="text-xs" />
             <span>Kembali ke Papan Dicari</span>
@@ -302,13 +302,13 @@ export default function WantedDetailPage() {
       </div>
 
       {actionError && (
-        <div className="mb-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+        <div className="mb-5 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
           {actionError}
         </div>
       )}
 
       {/* Detail Postingan */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
+      <section className="rounded-lg border border-slate-200 bg-white p-6 sm:p-8">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold capitalize text-slate-700">
@@ -336,7 +336,7 @@ export default function WantedDetailPage() {
                 type="button"
                 disabled={deletingPost}
                 onClick={() => setConfirmDeleteOpen(true)}
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-red-200 bg-white px-3 py-1.5 text-xs font-semibold text-red-600 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-red-200 bg-white px-3 py-1.5 text-xs font-semibold text-red-600 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <FaTrash className="text-[11px]" />
                 <span>{deletingPost ? "Menghapus..." : "Hapus Postingan"}</span>
@@ -358,7 +358,7 @@ export default function WantedDetailPage() {
         )}
 
         <div className="mt-6 grid gap-4 border-t border-slate-100 pt-5 sm:grid-cols-3">
-          <div className="rounded-xl bg-indigo-50/70 p-4">
+          <div className="rounded-lg bg-indigo-50/70 p-4">
             <span className="block text-xs font-medium text-indigo-700">
               Bujet Maksimal
             </span>
@@ -367,7 +367,7 @@ export default function WantedDetailPage() {
             </span>
           </div>
 
-          <div className="rounded-xl bg-slate-50 p-4">
+          <div className="rounded-lg bg-slate-50 p-4">
             <span className="block text-xs font-medium text-slate-500">
               Lokasi Pembeli
             </span>
@@ -377,7 +377,7 @@ export default function WantedDetailPage() {
             </span>
           </div>
 
-          <div className="rounded-xl bg-slate-50 p-4">
+          <div className="rounded-lg bg-slate-50 p-4">
             <span className="block text-xs font-medium text-slate-500">
               Dipasang Oleh
             </span>
@@ -399,10 +399,10 @@ export default function WantedDetailPage() {
         <>
           {/* 1. Guest (belum login) */}
           {!isAuthenticated && (
-            <section className="mt-6 rounded-2xl border border-zinc-200 bg-white p-6 shadow-xs">
+            <section className="mt-6 rounded-lg border border-zinc-200 bg-white p-6">
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <div className="flex items-start gap-3">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-zinc-100 text-zinc-600">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-zinc-100 text-zinc-600">
                     <FaLock />
                   </span>
                   <div>
@@ -417,7 +417,7 @@ export default function WantedDetailPage() {
 
                 <Link
                   to={`/login?redirect=${redirectPath}`}
-                  className="inline-flex items-center gap-2 rounded-xl bg-zinc-900 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-zinc-800"
+                  className="inline-flex items-center gap-2 rounded-lg bg-zinc-900 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-zinc-800"
                 >
                   <FaStore />
                   <span>Login sebagai Seller untuk membalas</span>
@@ -428,7 +428,7 @@ export default function WantedDetailPage() {
 
           {/* 2. Login sebagai Buyer (bukan pemilik) */}
           {isAuthenticated && !isOwner && !isSeller && (
-            <section className="mt-6 rounded-2xl border border-amber-200 bg-amber-50/70 p-6">
+            <section className="mt-6 rounded-lg border border-amber-200 bg-amber-50/70 p-6">
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <div>
                   <h2 className="text-base font-bold text-amber-950">
@@ -443,14 +443,14 @@ export default function WantedDetailPage() {
                   <button
                     type="button"
                     onClick={() => setIsUpgradeModalOpen(true)}
-                    className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-indigo-700"
+                    className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-indigo-700"
                   >
                     <FaStore />
                     <span>Aktifkan Mode Penjual</span>
                   </button>
                   <Link
                     to="/akun"
-                    className="rounded-xl border border-amber-300 bg-white px-3.5 py-2.5 text-xs font-semibold text-amber-900 transition hover:bg-amber-100/60"
+                    className="rounded-lg border border-amber-300 bg-white px-3.5 py-2.5 text-xs font-semibold text-amber-900 transition hover:bg-amber-100/60"
                   >
                     Ke Halaman Akun
                   </Link>
@@ -461,7 +461,7 @@ export default function WantedDetailPage() {
 
           {/* 3. Pemilik Postingan */}
           {isOwner && (
-            <div className="mt-6 rounded-xl border border-indigo-200 bg-indigo-50 px-4 py-3 text-xs font-medium text-indigo-800">
+            <div className="mt-6 rounded-lg border border-indigo-200 bg-indigo-50 px-4 py-3 text-xs font-medium text-indigo-800">
               Ini adalah permintaan yang kamu pasang. Pilih salah satu tawaran penjual di bawah dengan tombol{" "}
               <strong>Terima Tawaran</strong> jika sudah cocok.
             </div>
@@ -469,7 +469,7 @@ export default function WantedDetailPage() {
 
           {/* 4. Seller (bukan pemilik) */}
           {isSeller && !isOwner && (
-            <section className="mt-6 rounded-2xl border border-indigo-200 bg-white p-6 shadow-xs">
+            <section className="mt-6 rounded-lg border border-indigo-200 bg-white p-6">
               <h2 className="text-lg font-bold text-slate-900">
                 Tawarkan Barang
               </h2>
@@ -479,7 +479,7 @@ export default function WantedDetailPage() {
 
               <form onSubmit={handleSubmitOffer} className="mt-4 space-y-4">
                 {/* Identitas Toko Terkunci dari Akun Login */}
-                <div className="grid gap-4 rounded-xl border border-slate-200 bg-slate-50 p-3.5 sm:grid-cols-2">
+                <div className="grid gap-4 rounded-lg border border-slate-200 bg-slate-50 p-3.5 sm:grid-cols-2">
                   <div>
                     <label className="mb-1 block text-[11px] font-semibold text-slate-500">
                       Nama Toko (Otomatis dari Akun)
@@ -523,7 +523,7 @@ export default function WantedDetailPage() {
                         }))
                       }
                       placeholder="Contoh: 7.900.000 atau 7900000"
-                      className="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm text-slate-800 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+                      className="w-full rounded-lg border border-slate-200 px-3.5 py-2 text-sm text-slate-800 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
                     />
                   </div>
 
@@ -539,7 +539,7 @@ export default function WantedDetailPage() {
                           product_id: e.target.value,
                         }))
                       }
-                      className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-700 outline-none focus:border-indigo-500"
+                      className="w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-700 outline-none focus:border-indigo-500"
                     >
                       <option value="">-- Tanpa tautan produk katalog --</option>
                       {catalogProducts.map((item) => (
@@ -566,7 +566,7 @@ export default function WantedDetailPage() {
                       }))
                     }
                     placeholder="Jelaskan kondisi barang (baru/bekas mulus), kelengkapan dus/garansi, dan ketersediaan stok..."
-                    className="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm text-slate-800 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+                    className="w-full rounded-lg border border-slate-200 px-3.5 py-2 text-sm text-slate-800 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
                   />
                 </div>
 
@@ -574,7 +574,7 @@ export default function WantedDetailPage() {
                   <button
                     type="submit"
                     disabled={submittingOffer}
-                    className="cursor-pointer rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
+                    className="cursor-pointer rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     {submittingOffer ? "Mengirim..." : "Kirim Penawaran"}
                   </button>
@@ -594,7 +594,7 @@ export default function WantedDetailPage() {
         </div>
 
         {offers.length === 0 ? (
-          <div className="rounded-2xl border border-slate-200 bg-white px-6 py-12 text-center">
+          <div className="rounded-lg border border-slate-200 bg-white px-6 py-12 text-left">
             <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-slate-100 text-lg text-slate-500">
               <FaBoxOpen />
             </div>
@@ -620,7 +620,7 @@ export default function WantedDetailPage() {
               return (
                 <div
                   key={offer.id}
-                  className={`rounded-2xl border bg-white p-5 transition ${
+                  className={`rounded-lg border bg-white p-5 transition ${
                     offer.status === "accepted"
                       ? "border-emerald-300 ring-1 ring-emerald-200"
                       : "border-slate-200"
@@ -689,7 +689,7 @@ export default function WantedDetailPage() {
                         type="button"
                         disabled={acceptingOfferId !== null}
                         onClick={() => setConfirmAcceptOffer(offer)}
-                        className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2 text-xs font-semibold text-white transition hover:bg-emerald-700 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
+                        className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-emerald-600 px-4 py-2 text-xs font-semibold text-white transition hover:bg-emerald-700 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
                       >
                         <FaCheck />
                         <span>
@@ -711,9 +711,9 @@ export default function WantedDetailPage() {
           role="dialog"
           aria-modal="true"
           aria-labelledby="modal-upgrade-seller-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-900/50 p-4 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-900/50 p-4"
         >
-          <div className="w-full max-w-md rounded-2xl border border-zinc-200 bg-white p-6 shadow-xl">
+          <div className="w-full max-w-md rounded-lg border border-zinc-200 bg-white p-6 shadow-xl">
             <div className="mb-4 flex items-center justify-between">
               <h2
                 id="modal-upgrade-seller-title"
@@ -751,7 +751,7 @@ export default function WantedDetailPage() {
                     }))
                   }
                   placeholder="Contoh: Toko Elektronik Nusantara"
-                  className="w-full rounded-xl border border-zinc-200 px-3.5 py-2 text-sm text-zinc-900 outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100"
+                  className="w-full rounded-lg border border-zinc-200 px-3.5 py-2 text-sm text-zinc-900 outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100"
                 />
               </div>
 
@@ -770,7 +770,7 @@ export default function WantedDetailPage() {
                     }))
                   }
                   placeholder="Contoh: Surabaya"
-                  className="w-full rounded-xl border border-zinc-200 px-3.5 py-2 text-sm text-zinc-900 outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100"
+                  className="w-full rounded-lg border border-zinc-200 px-3.5 py-2 text-sm text-zinc-900 outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100"
                 />
               </div>
 
@@ -779,14 +779,14 @@ export default function WantedDetailPage() {
                   type="button"
                   disabled={upgradingSeller}
                   onClick={() => setIsUpgradeModalOpen(false)}
-                  className="cursor-pointer rounded-xl border border-zinc-200 px-4 py-2 text-sm font-semibold text-zinc-700 hover:bg-zinc-50"
+                  className="cursor-pointer rounded-lg border border-zinc-200 px-4 py-2 text-sm font-semibold text-zinc-700 hover:bg-zinc-50"
                 >
                   Batal
                 </button>
                 <button
                   type="submit"
                   disabled={upgradingSeller}
-                  className="cursor-pointer rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-indigo-700 disabled:opacity-50"
+                  className="cursor-pointer rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-indigo-700 disabled:opacity-50"
                 >
                   {upgradingSeller ? "Menyimpan..." : "Aktifkan Sekarang"}
                 </button>

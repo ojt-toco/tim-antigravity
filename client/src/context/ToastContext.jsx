@@ -63,7 +63,7 @@ export function ToastProvider({ children }) {
               <div
                 key={toast.id}
                 role="status"
-                className={`pointer-events-auto flex items-start gap-2.5 rounded-xl border px-4 py-3 text-sm shadow-lg transition ${style.container}`}
+                className={`pointer-events-auto flex items-start gap-2.5 rounded-lg border px-4 py-3 text-sm shadow-lg transition ${style.container}`}
               >
                 <Icon className={`mt-0.5 shrink-0 ${style.iconClass}`} />
                 <p className="flex-1 text-xs leading-relaxed font-medium sm:text-sm">

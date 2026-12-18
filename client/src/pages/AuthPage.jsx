@@ -165,12 +165,12 @@ export default function AuthPage({ initialMode = "login" }) {
 
   return (
     <main className="mx-auto flex min-h-[calc(100vh-4rem)] max-w-5xl items-center justify-center px-4 py-10 sm:px-6">
-      <div className="grid w-full overflow-hidden rounded-3xl border border-zinc-200 bg-white shadow-sm lg:grid-cols-5">
+      <div className="grid w-full overflow-hidden rounded-lg border border-zinc-200 bg-white lg:grid-cols-5">
         {/* Left Info Panel */}
         <div className="flex flex-col justify-between bg-zinc-900 p-8 text-white lg:col-span-2">
           <div>
             <Link to="/" className="inline-flex items-center gap-2.5">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-sm font-bold text-zinc-900">
+              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-white text-sm font-bold text-zinc-900">
                 AS
               </span>
               <span className="text-base font-bold tracking-tight">
@@ -211,13 +211,13 @@ export default function AuthPage({ initialMode = "login" }) {
         {/* Right Form Panel */}
         <div className="p-6 sm:p-8 lg:col-span-3">
           {/* Tabs */}
-          <div className="mb-6 grid grid-cols-2 rounded-xl border border-zinc-200 bg-zinc-50 p-1">
+          <div className="mb-6 grid grid-cols-2 rounded-lg border border-zinc-200 bg-zinc-50 p-1">
             <button
               type="button"
               onClick={() => switchMode("login")}
               className={`cursor-pointer rounded-lg py-2 text-sm font-semibold transition ${
                 mode === "login"
-                  ? "bg-zinc-900 text-white shadow-xs"
+                  ? "bg-zinc-900 text-white"
                   : "text-zinc-600 hover:text-zinc-900"
               }`}
             >
@@ -228,7 +228,7 @@ export default function AuthPage({ initialMode = "login" }) {
               onClick={() => switchMode("register")}
               className={`cursor-pointer rounded-lg py-2 text-sm font-semibold transition ${
                 mode === "register"
-                  ? "bg-zinc-900 text-white shadow-xs"
+                  ? "bg-zinc-900 text-white"
                   : "text-zinc-600 hover:text-zinc-900"
               }`}
             >
@@ -237,20 +237,20 @@ export default function AuthPage({ initialMode = "login" }) {
           </div>
 
           {searchParams.get("redirect") && (
-            <div className="mb-4 rounded-xl border border-indigo-200 bg-indigo-50 px-3.5 py-2.5 text-xs text-indigo-800">
+            <div className="mb-4 rounded-lg border border-indigo-200 bg-indigo-50 px-3.5 py-2.5 text-xs text-indigo-800">
               Setelah berhasil, Anda akan diarahkan kembali ke{" "}
               <code className="font-semibold">{redirectTo}</code>.
             </div>
           )}
 
           {infoMsg && (
-            <div className="mb-4 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-xs font-medium text-emerald-800">
+            <div className="mb-4 rounded-lg border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-xs font-medium text-emerald-800">
               {infoMsg}
             </div>
           )}
 
           {errorMsg && (
-            <div className="mb-4 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-red-700">
+            <div className="mb-4 rounded-lg border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-red-700">
               {errorMsg}
             </div>
           )}
@@ -275,7 +275,7 @@ export default function AuthPage({ initialMode = "login" }) {
                       }))
                     }
                     placeholder="nama@email.com"
-                    className="w-full rounded-xl border border-zinc-200 py-2.5 pr-4 pl-9 text-sm text-zinc-900 outline-none transition focus:border-zinc-900 focus:ring-2 focus:ring-zinc-200"
+                    className="w-full rounded-lg border border-zinc-200 py-2.5 pr-4 pl-9 text-sm text-zinc-900 outline-none transition focus:border-zinc-900 focus:ring-2 focus:ring-zinc-200"
                   />
                 </div>
               </div>
@@ -298,7 +298,7 @@ export default function AuthPage({ initialMode = "login" }) {
                       }))
                     }
                     placeholder="Masukkan kata sandi"
-                    className="w-full rounded-xl border border-zinc-200 py-2.5 pr-4 pl-9 text-sm text-zinc-900 outline-none transition focus:border-zinc-900 focus:ring-2 focus:ring-zinc-200"
+                    className="w-full rounded-lg border border-zinc-200 py-2.5 pr-4 pl-9 text-sm text-zinc-900 outline-none transition focus:border-zinc-900 focus:ring-2 focus:ring-zinc-200"
                   />
                 </div>
               </div>
@@ -306,13 +306,13 @@ export default function AuthPage({ initialMode = "login" }) {
               <button
                 type="submit"
                 disabled={submitting}
-                className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-zinc-900 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-zinc-900 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <span>{submitting ? "Memproses..." : "Masuk Sekarang"}</span>
                 {!submitting && <FaArrowRight className="text-xs" />}
               </button>
 
-              <p className="pt-2 text-center text-xs text-zinc-500">
+              <p className="pt-2 text-left text-xs text-zinc-500">
                 Belum punya akun?{" "}
                 <button
                   type="button"
@@ -340,7 +340,7 @@ export default function AuthPage({ initialMode = "login" }) {
                     }))
                   }
                   placeholder="Contoh: Budi Santoso"
-                  className="w-full rounded-xl border border-zinc-200 px-3.5 py-2.5 text-sm text-zinc-900 outline-none transition focus:border-zinc-900 focus:ring-2 focus:ring-zinc-200"
+                  className="w-full rounded-lg border border-zinc-200 px-3.5 py-2.5 text-sm text-zinc-900 outline-none transition focus:border-zinc-900 focus:ring-2 focus:ring-zinc-200"
                 />
               </div>
 
@@ -361,7 +361,7 @@ export default function AuthPage({ initialMode = "login" }) {
                       }))
                     }
                     placeholder="nama@email.com"
-                    className="w-full rounded-xl border border-zinc-200 px-3.5 py-2.5 text-sm text-zinc-900 outline-none transition focus:border-zinc-900 focus:ring-2 focus:ring-zinc-200"
+                    className="w-full rounded-lg border border-zinc-200 px-3.5 py-2.5 text-sm text-zinc-900 outline-none transition focus:border-zinc-900 focus:ring-2 focus:ring-zinc-200"
                   />
                 </div>
 
@@ -382,7 +382,7 @@ export default function AuthPage({ initialMode = "login" }) {
                       }))
                     }
                     placeholder="Minimal 6 karakter"
-                    className="w-full rounded-xl border border-zinc-200 px-3.5 py-2.5 text-sm text-zinc-900 outline-none transition focus:border-zinc-900 focus:ring-2 focus:ring-zinc-200"
+                    className="w-full rounded-lg border border-zinc-200 px-3.5 py-2.5 text-sm text-zinc-900 outline-none transition focus:border-zinc-900 focus:ring-2 focus:ring-zinc-200"
                   />
                 </div>
               </div>
@@ -398,7 +398,7 @@ export default function AuthPage({ initialMode = "login" }) {
                     onClick={() =>
                       setRegisterForm((prev) => ({ ...prev, role: "buyer" }))
                     }
-                    className={`flex cursor-pointer items-center gap-2.5 rounded-xl border p-3 text-left transition ${
+                    className={`flex cursor-pointer items-center gap-2.5 rounded-lg border p-3 text-left transition ${
                       registerForm.role === "buyer"
                         ? "border-zinc-900 bg-zinc-900 text-white"
                         : "border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-50"
@@ -424,7 +424,7 @@ export default function AuthPage({ initialMode = "login" }) {
                     onClick={() =>
                       setRegisterForm((prev) => ({ ...prev, role: "seller" }))
                     }
-                    className={`flex cursor-pointer items-center gap-2.5 rounded-xl border p-3 text-left transition ${
+                    className={`flex cursor-pointer items-center gap-2.5 rounded-lg border p-3 text-left transition ${
                       registerForm.role === "seller"
                         ? "border-indigo-600 bg-indigo-600 text-white"
                         : "border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-50"
@@ -448,7 +448,7 @@ export default function AuthPage({ initialMode = "login" }) {
               </div>
 
               {registerForm.role === "seller" && (
-                <div className="grid gap-4 rounded-2xl border border-indigo-200 bg-indigo-50/60 p-4 sm:grid-cols-2">
+                <div className="grid gap-4 rounded-lg border border-indigo-200 bg-indigo-50/60 p-4 sm:grid-cols-2">
                   <div>
                     <label className="mb-1.5 block text-xs font-semibold text-indigo-950">
                       Nama Toko *
@@ -466,7 +466,7 @@ export default function AuthPage({ initialMode = "login" }) {
                           }))
                         }
                         placeholder="Contoh: Kamera Jaya Store"
-                        className="w-full rounded-xl border border-indigo-200 bg-white py-2 pr-3 pl-8 text-sm text-zinc-900 outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100"
+                        className="w-full rounded-lg border border-indigo-200 bg-white py-2 pr-3 pl-8 text-sm text-zinc-900 outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100"
                       />
                     </div>
                   </div>
@@ -488,7 +488,7 @@ export default function AuthPage({ initialMode = "login" }) {
                           }))
                         }
                         placeholder="Contoh: Bandung"
-                        className="w-full rounded-xl border border-indigo-200 bg-white py-2 pr-3 pl-8 text-sm text-zinc-900 outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100"
+                        className="w-full rounded-lg border border-indigo-200 bg-white py-2 pr-3 pl-8 text-sm text-zinc-900 outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100"
                       />
                     </div>
                   </div>
@@ -498,13 +498,13 @@ export default function AuthPage({ initialMode = "login" }) {
               <button
                 type="submit"
                 disabled={submitting}
-                className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-zinc-900 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-zinc-900 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <FaUserPlus className="text-xs" />
                 <span>{submitting ? "Mendaftarkan..." : "Buat Akun"}</span>
               </button>
 
-              <p className="pt-2 text-center text-xs text-zinc-500">
+              <p className="pt-2 text-left text-xs text-zinc-500">
                 Sudah punya akun?{" "}
                 <button
                   type="button"
