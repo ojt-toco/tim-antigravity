@@ -4,6 +4,7 @@ import { FaArrowDown, FaCheck } from "react-icons/fa";
 import { getProductById } from "../services/api";
 import { enrichProductWithPriceDrop } from "../services/priceDropService";
 import { useCart } from "../context/CartContext";
+import { formatRupiah } from "../utils/currency";
 
 export default function ProductDetail() {
   const { id } = useParams();
@@ -125,7 +126,7 @@ export default function ProductDetail() {
               </div>
             ) : (
               <p className="mt-5 text-3xl font-bold text-zinc-900 tabular-nums">
-                ${product.price.toFixed(2)}
+                {formatRupiah(product.price.toFixed(2))}
               </p>
             )}
 

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { formatRupiah } from "../utils/currency";
 import {
   FaCheckCircle,
   FaClock,
@@ -309,7 +310,7 @@ export default function HistoryPage() {
 
                     <div className="mt-2 flex items-center justify-between gap-2">
                       <span className="text-lg font-bold text-slate-900">
-                        ${Number(product.price || 0).toFixed(2)}
+                        {formatRupiah(Number(product.price || 0))}
                       </span>
                       {item.updated_at && (
                         <span className="text-xs text-slate-400">
