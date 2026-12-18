@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useCart } from "../context/CartContext";
 import { recordProductActivity } from "../services/historyService";
-import { formatRupiah } from"../utils/formatCurrency"
+import { formatRupiah } from"../utils/currency"
 
 export default function Cart() {
   const { cart, updateQuantity, removeFromCart, clearCart, totalPrice } =
