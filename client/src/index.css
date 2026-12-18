@@ -7,3 +7,19 @@
     -moz-osx-font-smoothing: grayscale;
   }
 }
+
+@keyframes pageProgress {
+  0% {
+    width: 0%;
+  }
+  45% {
+    width: 70%;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+.animate-page-progress {
+  animation: pageProgress 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}

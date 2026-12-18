@@ -2,6 +2,20 @@ import { useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
 import LoadingOverlay from "./LoadingOverlay";
 
+function getRouteLoadingMessage(pathname) {
+  if (pathname === "/") return "Menyiapkan katalog produk...";
+  if (pathname.startsWith("/product/")) return "Menyiapkan detail produk...";
+  if (pathname.startsWith("/paket")) return "Menyiapkan paket budget...";
+  if (pathname.startsWith("/compare")) return "Membuka perbandingan produk...";
+  if (pathname.startsWith("/cart")) return "Membuka keranjang belanja...";
+  if (pathname.startsWith("/riwayat")) return "Membuka riwayat belanja...";
+  if (pathname.startsWith("/papan-dicari")) return "Membuka papan dicari...";
+  if (pathname.startsWith("/login")) return "Membuka halaman masuk...";
+  if (pathname.startsWith("/register")) return "Membuka halaman daftar...";
+  if (pathname.startsWith("/akun")) return "Membuka profil akun...";
+  return "Menyiapkan halaman...";
+}
+
 export default function PageTransitionLoader() {
   const { pathname } = useLocation();
   const isFirstRender = useRef(true);
@@ -19,7 +33,7 @@ export default function PageTransitionLoader() {
 
     const endTimer = setTimeout(() => {
       setIsTransitioning(false);
-    }, 280);
+    }, 320);
 
     return () => {
       clearTimeout(startTimer);
@@ -35,9 +49,9 @@ export default function PageTransitionLoader() {
         aria-hidden="true"
         className="fixed top-0 right-0 left-0 z-[60] h-0.5 bg-zinc-200"
       >
-        <div className="h-full w-2/3 animate-pulse bg-zinc-900" />
+        <div className="animate-page-progress h-full bg-zinc-900" />
       </div>
-      <LoadingOverlay isLoading message="Memuat halaman..." />
+      <LoadingOverlay isLoading message={getRouteLoadingMessage(pathname)} />
     </>
   );
 }

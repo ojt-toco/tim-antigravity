@@ -30,7 +30,7 @@ function App() {
                 <Navbar />
                 <PageTransitionLoader />
                 <Suspense
-                  fallback={<LoadingOverlay isLoading message="Memuat halaman..." />}
+                  fallback={<LoadingOverlay isLoading message="Menyiapkan halaman..." />}
                 >
                   <Routes>
                     <Route path="/" element={<Home />} />
