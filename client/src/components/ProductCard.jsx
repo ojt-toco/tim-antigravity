@@ -4,6 +4,8 @@ import { FaArrowDown, FaBalanceScale, FaCheck } from "react-icons/fa";
 import { useCart } from "../context/CartContext";
 import { useCompare } from "../context/CompareContext";
 import { recordProductActivity } from "../services/historyService";
+import { formatRupiah } from "../utils/currency";
+import { FaShoppingCart } from "react-icons/fa";
 
 export default function ProductCard({ product }) {
   const { addToCart } = useCart();
@@ -75,15 +77,15 @@ export default function ProductCard({ product }) {
             {product.hasPriceDrop && product.originalPrice ? (
               <>
                 <span className="text-base font-bold leading-tight text-rose-600">
-                  ${product.price.toFixed(2)}
+                  {formatRupiah(product.price.toFixed(2))}
                 </span>
                 <span className="text-xs text-zinc-400 line-through">
-                  ${product.originalPrice.toFixed(2)}
+                  {formatRupiah(product.originalPrice.toFixed(2))}
                 </span>
               </>
             ) : (
               <span className="text-base font-bold text-zinc-900">
-                ${product.price.toFixed(2)}
+                {formatRupiah(product.price.toFixed(2))}
               </span>
             )}
           </div>
@@ -116,7 +118,7 @@ export default function ProductCard({ product }) {
                   <FaCheck className="text-[10px]" /> Ditambah
                 </>
               ) : (
-                "+ Keranjang"
+                <FaShoppingCart />
               )}
             </button>
           </div>
