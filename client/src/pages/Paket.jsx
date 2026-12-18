@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { susunPaket, susunPaketAI } from "../services/paketService";
+import { KURS_USD_IDR, formatRupiah } from "../utils/currency";
 
 export default function Paket() {
   const [budget, setBudget] = useState("");
@@ -15,7 +16,8 @@ export default function Paket() {
     setLoading(true);
     setError("");
     try {
-      const data = await susunPaket(Number(budget), category);
+      const budgetUSD = Number(budget) / KURS_USD_IDR;
+      const data = await susunPaket(budgetUSD, category);
       setHasil(data);
       setDariAI(false);
     } catch (err) {
@@ -44,10 +46,6 @@ export default function Paket() {
       <h1 className="text-xl font-bold text-zinc-900 sm:text-2xl">
         Paket sesuai budget
       </h1>
-      <p className="mt-1 text-sm text-zinc-600">
-        Susun rekomendasi produk otomatis sesuai anggaranmu (kurs 1 USD =
-        Rp18.000).
-      </p>
 
       <form
         onSubmit={susunDariTeks}
@@ -78,14 +76,15 @@ export default function Paket() {
         className="mt-4 flex flex-col gap-3 rounded-lg border border-zinc-200 bg-white p-4 sm:p-5"
       >
         <span className="text-sm font-semibold text-zinc-800">
-          Atau isi manual (USD)
+          Atau isi manual (Rupiah)
         </span>
         <div className="grid gap-3 sm:grid-cols-2">
           <input
             type="number"
-            min="1"
+            min="10000"
+            step="1000"
             required
-            placeholder="Budget (USD)"
+            placeholder="Budget (Rp)"
             value={budget}
             onChange={(e) => setBudget(e.target.value)}
             className="w-full rounded-lg border border-zinc-200 px-3 py-2.5 text-sm text-zinc-800 outline-none focus:border-brand focus:ring-2 focus:ring-brand-soft"
@@ -147,7 +146,7 @@ export default function Paket() {
                     {p.title}
                   </span>
                   <span className="shrink-0 text-sm font-bold text-zinc-900 tabular-nums">
-                    ${p.price}
+                    {formatRupiah(p.price)}
                   </span>
                 </div>
               ))}
@@ -155,7 +154,7 @@ export default function Paket() {
           )}
 
           <p className="mt-3 border-t border-zinc-200 pt-3 text-sm font-bold text-zinc-900 tabular-nums">
-            Total: ${hasil.total} (sisa ${hasil.sisa})
+            Total: {formatRupiah(hasil.total)} (sisa {formatRupiah(hasil.sisa)})
           </p>
         </section>
       )}

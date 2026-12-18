@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useCart } from "../context/CartContext";
 import { recordProductActivity } from "../services/historyService";
+import { formatRupiah } from"../utils/formatCurrency"
 
 export default function Cart() {
   const { cart, updateQuantity, removeFromCart, clearCart, totalPrice } =
@@ -143,7 +144,7 @@ export default function Cart() {
             <div className="flex justify-between">
               <span>Subtotal</span>
               <span className="font-semibold text-zinc-900 tabular-nums">
-                ${totalPrice.toFixed(2)}
+                {formatRupiah(totalPrice.toFixed(2))}
               </span>
             </div>
             <div className="flex justify-between">

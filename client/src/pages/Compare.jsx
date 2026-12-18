@@ -3,6 +3,7 @@ import { FaBalanceScale, FaTimes, FaTrash } from "react-icons/fa";
 import { useCompare } from "../context/CompareContext";
 import { useCart } from "../context/CartContext";
 import AiCompare from "../components/AiCompare";
+import { formatRupiah } from "../utils/currency"
 
 export default function Compare() {
   const { compareItems, removeFromCompare, clearCompare } = useCompare();
@@ -119,7 +120,7 @@ export default function Compare() {
                         isBestPrice ? "text-brand-link" : "text-zinc-900"
                       }`}
                     >
-                      ${product.price.toFixed(2)}
+                      {formatRupiah(product.price.toFixed(2))}
                     </span>
                     {isBestPrice && (
                       <span className="rounded-md bg-brand-soft px-1.5 py-0.5 text-[11px] font-semibold text-brand-ink ring-1 ring-brand-border">
@@ -218,7 +219,7 @@ export default function Compare() {
                         isBestPrice ? "text-brand-link" : "text-slate-900"
                       }`}
                     >
-                      ${product.price.toFixed(2)}
+                      {formatRupiah(product.price.toFixed(2))}
                     </span>
                     {isBestPrice && (
                       <span className="ml-2 inline-block rounded-full bg-brand-soft px-2 py-0.5 text-xs font-semibold text-brand-ink ring-1 ring-brand-border">
