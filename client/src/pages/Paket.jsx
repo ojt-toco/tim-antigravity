@@ -1,6 +1,9 @@
 import { useState } from "react";
 import { susunPaket, susunPaketAI } from "../services/paketService";
 import { KURS_USD_IDR, formatRupiah } from "../utils/currency";
+import {FaShoppingCart} from "react-icons/fa"
+import { useNavigate } from "react-router-dom";
+import { useCart } from "../context/CartContext";
 
 export default function Paket() {
   const [budget, setBudget] = useState("");
@@ -10,6 +13,14 @@ export default function Paket() {
   const [error, setError] = useState("");
   const [teks, setTeks] = useState("");
   const [dariAI, setDariAI] = useState(false);
+
+  const navigate = useNavigate();
+  const { addToCart } = useCart();
+
+  const keKeranjang = (produk) => {
+    addToCart(produk);
+    navigate("/cart");
+  };
 
   const susun = async (e) => {
     e.preventDefault();
@@ -46,6 +57,7 @@ export default function Paket() {
       <h1 className="text-xl font-bold text-zinc-900 sm:text-2xl">
         Paket sesuai budget
       </h1>
+      <p className="text-sm text-gray-400 italic my-3">Bingung ingin belanja apa? Masukan keperluan anda atau kebutuhan anda. Contoh: baru pindah kos, budget 500 ribu</p>
 
       <form
         onSubmit={susunDariTeks}
@@ -58,7 +70,7 @@ export default function Paket() {
           id="paket-ai-text"
           required
           rows={4}
-          placeholder="Contoh: baru pindah kos, budget 500 ribu"
+          placeholder="Masukan keperluan anda atau kebutuhan anda. Contoh: baru pindah kos, budget 500 ribu"
           value={teks}
           onChange={(e) => setTeks(e.target.value)}
           className="w-full resize-none rounded-lg border border-zinc-200 p-3 text-sm text-zinc-800 outline-none focus:border-brand focus:ring-2 focus:ring-brand-soft"
@@ -148,6 +160,15 @@ export default function Paket() {
                   <span className="shrink-0 text-sm font-bold text-zinc-900 tabular-nums">
                     {formatRupiah(p.price)}
                   </span>
+                  <button
+                    type="button"
+                    onClick={() => keKeranjang(p)}
+                    title="Tambah ke keranjang"
+                    aria-label={`Tambah ${p.title} ke keranjang`}
+                    className="shrink-0 cursor-pointer rounded-md p-2 text-zinc-600 transition-colors hover:bg-zinc-100 hover:text-zinc-900"
+                  >
+                    <FaShoppingCart />
+                  </button>
                 </div>
               ))}
             </div>
