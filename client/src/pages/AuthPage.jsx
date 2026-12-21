@@ -17,6 +17,7 @@ import {
 } from "react-icons/fa";
 import { useAuth } from "../context/AuthContext";
 import { useToast } from "../context/ToastContext";
+import PasswordInput from "../components/PasswordInput";
 
 function sanitizeRedirect(raw) {
   if (typeof raw !== "string") return "/papan-dicari";
@@ -284,23 +285,20 @@ export default function AuthPage({ initialMode = "login" }) {
                 <label className="mb-1.5 block text-xs font-semibold text-zinc-700">
                   Kata Sandi *
                 </label>
-                <div className="relative">
-                  <FaLock className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-xs text-zinc-400" />
-                  <input
-                    type="password"
-                    required
-                    autoComplete="current-password"
-                    value={loginForm.password}
-                    onChange={(e) =>
-                      setLoginForm((prev) => ({
-                        ...prev,
-                        password: e.target.value,
-                      }))
-                    }
-                    placeholder="Masukkan kata sandi"
-                    className="w-full rounded-lg border border-zinc-200 py-2.5 pr-4 pl-9 text-sm text-zinc-900 outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-soft"
-                  />
-                </div>
+                <PasswordInput
+                  key="login-password"
+                  leftIcon={FaLock}
+                  required
+                  autoComplete="current-password"
+                  value={loginForm.password}
+                  onChange={(e) =>
+                    setLoginForm((prev) => ({
+                      ...prev,
+                      password: e.target.value,
+                    }))
+                  }
+                  placeholder="Masukkan kata sandi"
+                />
               </div>
 
               <button
@@ -369,8 +367,8 @@ export default function AuthPage({ initialMode = "login" }) {
                   <label className="mb-1.5 block text-xs font-semibold text-zinc-700">
                     Kata Sandi (min. 6 karakter) *
                   </label>
-                  <input
-                    type="password"
+                  <PasswordInput
+                    key="register-password"
                     required
                     minLength={6}
                     autoComplete="new-password"
@@ -382,7 +380,6 @@ export default function AuthPage({ initialMode = "login" }) {
                       }))
                     }
                     placeholder="Minimal 6 karakter"
-                    className="w-full rounded-lg border border-zinc-200 px-3.5 py-2.5 text-sm text-zinc-900 outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-soft"
                   />
                 </div>
               </div>
