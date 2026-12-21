@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { FaArrowDown, FaBalanceScale, FaCheck } from "react-icons/fa";
 import { useCart } from "../context/CartContext";
 import { useCompare } from "../context/CompareContext";
+import { useLanguage } from "../context/LanguageContext";
 import { recordProductActivity } from "../services/historyService";
 import { formatRupiah } from "../utils/currency";
 import { FaShoppingCart } from "react-icons/fa";
@@ -10,6 +11,7 @@ import { FaShoppingCart } from "react-icons/fa";
 export default function ProductCard({ product }) {
   const { addToCart } = useCart();
   const { isInCompare, toggleCompare } = useCompare();
+  const { lang } = useLanguage();
   const [added, setAdded] = useState(false);
   const compared = isInCompare(product.id);
 
@@ -94,8 +96,24 @@ export default function ProductCard({ product }) {
             <button
               type="button"
               onClick={() => toggleCompare(product)}
-              title={compared ? "Hapus dari perbandingan" : "Bandingkan produk"}
-              aria-label={compared ? "Hapus dari perbandingan" : "Bandingkan produk"}
+              title={
+                compared
+                  ? lang === "en"
+                    ? "Remove from comparison"
+                    : "Hapus dari perbandingan"
+                  : lang === "en"
+                    ? "Compare product"
+                    : "Bandingkan produk"
+              }
+              aria-label={
+                compared
+                  ? lang === "en"
+                    ? "Remove from comparison"
+                    : "Hapus dari perbandingan"
+                  : lang === "en"
+                    ? "Compare product"
+                    : "Bandingkan produk"
+              }
               className={`cursor-pointer rounded-lg border px-2.5 py-2 text-xs font-semibold transition-colors active:scale-95 ${
                 compared
                   ? "border-brand bg-brand text-brand-ink"
@@ -107,6 +125,7 @@ export default function ProductCard({ product }) {
             <button
               type="button"
               onClick={handleAddToCart}
+              aria-label={lang === "en" ? "Add to cart" : "Tambah ke keranjang"}
               className={`inline-flex cursor-pointer items-center gap-1 rounded-lg px-3 py-2 text-xs font-semibold text-brand-ink transition-colors active:scale-95 ${
                 added
                   ? "bg-brand-soft ring-1 ring-brand-border hover:bg-brand"
@@ -115,7 +134,8 @@ export default function ProductCard({ product }) {
             >
               {added ? (
                 <>
-                  <FaCheck className="text-[10px]" /> Ditambah
+                  <FaCheck className="text-[10px]" />{" "}
+                  {lang === "en" ? "Added" : "Ditambah"}
                 </>
               ) : (
                 <FaShoppingCart />

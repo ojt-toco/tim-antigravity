@@ -1,14 +1,33 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { FaArrowDown, FaChevronDown, FaChevronUp } from "react-icons/fa";
+import { useLanguage } from "../context/LanguageContext";
 import { formatRupiah } from "../utils/currency";
 
 export default function PriceDropAlert({ products }) {
   const [expanded, setExpanded] = useState(true);
+  const { lang } = useLanguage();
 
   if (!products || products.length === 0) {
     return null;
   }
+
+  const t =
+    lang === "en"
+      ? {
+          badge: "Price drop",
+          title: `${products.length} products dropped in price`,
+          subtitle: "Automatically prioritized at the top",
+          hide: "Hide",
+          show: "Show",
+        }
+      : {
+          badge: "Turun harga",
+          title: `${products.length} produk turun harga`,
+          subtitle: "Otomatis diprioritaskan di urutan teratas",
+          hide: "Tutup",
+          show: "Tampilkan",
+        };
 
   return (
     <section
@@ -19,14 +38,12 @@ export default function PriceDropAlert({ products }) {
         <div className="flex items-center gap-2.5">
           <span className="inline-flex items-center gap-1 rounded-md bg-rose-600 px-2 py-1 text-[11px] font-bold tracking-wide text-white uppercase">
             <FaArrowDown className="text-[9px]" />
-            Turun harga
+            {t.badge}
           </span>
           <div className="flex flex-wrap items-baseline gap-x-2">
-            <h2 className="text-sm font-bold text-zinc-900">
-              {products.length} produk turun harga
-            </h2>
+            <h2 className="text-sm font-bold text-zinc-900">{t.title}</h2>
             <span className="hidden text-xs text-zinc-500 sm:inline">
-              Otomatis diprioritaskan di urutan teratas
+              {t.subtitle}
             </span>
           </div>
         </div>
@@ -38,11 +55,11 @@ export default function PriceDropAlert({ products }) {
         >
           {expanded ? (
             <>
-              Tutup <FaChevronUp className="text-[10px]" />
+              {t.hide} <FaChevronUp className="text-[10px]" />
             </>
           ) : (
             <>
-              Tampilkan <FaChevronDown className="text-[10px]" />
+              {t.show} <FaChevronDown className="text-[10px]" />
             </>
           )}
         </button>

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { FaSearch, FaTimes } from "react-icons/fa";
+import { useLanguage } from "../context/LanguageContext";
 import { getCategories, getProducts } from "../services/api";
 import {
   enrichProductsWithPriceDrops,
@@ -9,7 +10,45 @@ import PriceDropAlert from "../components/PriceDropAlert";
 import ProductCard from "../components/ProductCard";
 
 export default function Home() {
+  const { lang } = useLanguage();
   const [products, setProducts] = useState([]);
+
+  const t =
+    lang === "en"
+      ? {
+          kicker: "Curated catalog",
+          heading: "Find your favorite products",
+          subheading:
+            "Fashion, electronics, and accessories with daily price monitoring.",
+          totalProducts: "Total products",
+          priceDrops: "Price drops",
+          searchPlaceholder: "Search products or categories...",
+          clearSearch: "Clear search",
+          sortDefault: "Sort: Default (discounts first)",
+          sortAsc: "Price: lowest",
+          sortDesc: "Price: highest",
+          sortRating: "Highest rating",
+          all: "All",
+          empty: "No products match the current filters.",
+          reset: "Reset filters",
+        }
+      : {
+          kicker: "Katalog pilihan",
+          heading: "Temukan produk favoritmu",
+          subheading:
+            "Koleksi fashion, elektronik, dan aksesoris dengan pemantauan harga harian.",
+          totalProducts: "Total produk",
+          priceDrops: "Turun harga",
+          searchPlaceholder: "Cari produk atau kategori...",
+          clearSearch: "Hapus pencarian",
+          sortDefault: "Urutkan: Default (diskon di atas)",
+          sortAsc: "Harga: termurah",
+          sortDesc: "Harga: termahal",
+          sortRating: "Rating tertinggi",
+          all: "Semua",
+          empty: "Tidak ada produk yang cocok dengan filter saat ini.",
+          reset: "Reset filter",
+        };
   const [categories, setCategories] = useState([]);
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [onlyPriceDrops, setOnlyPriceDrops] = useState(false);
@@ -104,14 +143,13 @@ export default function Home() {
       <section className="mb-5 flex flex-col justify-between gap-4 rounded-lg border border-brand-border bg-brand px-5 py-6 text-brand-ink sm:mb-6 sm:flex-row sm:items-end sm:px-8 sm:py-7">
         <div>
           <p className="text-xs font-semibold tracking-wider text-brand-ink-muted uppercase">
-            Katalog pilihan
+            {t.kicker}
           </p>
           <h1 className="mt-1 text-2xl font-bold tracking-tight text-brand-ink sm:text-3xl">
-            Temukan produk favoritmu
+            {t.heading}
           </h1>
           <p className="mt-1.5 max-w-xl text-sm text-brand-ink-muted">
-            Koleksi fashion, elektronik, dan aksesoris dengan pemantauan harga
-            harian.
+            {t.subheading}
           </p>
         </div>
 
@@ -121,14 +159,14 @@ export default function Home() {
               <span className="block text-lg font-bold text-brand-ink">
                 {products.length}
               </span>
-              Total produk
+              {t.totalProducts}
             </div>
             <div className="h-8 w-px bg-brand-ink/20" />
             <div className="font-semibold text-red-700">
               <span className="block text-lg font-bold text-red-700">
                 {priceDropProducts.length}
               </span>
-              Turun harga
+              {t.priceDrops}
             </div>
           </div>
         )}
@@ -141,14 +179,14 @@ export default function Home() {
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Cari produk atau kategori..."
+            placeholder={t.searchPlaceholder}
             className="w-full rounded-lg border border-zinc-200 bg-white py-2.5 pr-9 pl-9 text-sm text-zinc-800 outline-none transition focus:border-brand focus:ring-2 focus:ring-brand-soft"
           />
           {search && (
             <button
               type="button"
               onClick={() => setSearch("")}
-              aria-label="Hapus pencarian"
+              aria-label={t.clearSearch}
               className="absolute top-1/2 right-2.5 -translate-y-1/2 cursor-pointer rounded-md p-1 text-zinc-400 hover:bg-zinc-100 hover:text-zinc-700"
             >
               <FaTimes className="text-xs" />
@@ -161,10 +199,10 @@ export default function Home() {
           onChange={(e) => setSortBy(e.target.value)}
           className="rounded-lg border border-zinc-200 bg-white px-3.5 py-2.5 text-sm font-medium text-zinc-700 outline-none focus:border-brand"
         >
-          <option value="default">Urutkan: Default (diskon di atas)</option>
-          <option value="price-asc">Harga: termurah</option>
-          <option value="price-desc">Harga: termahal</option>
-          <option value="rating">Rating tertinggi</option>
+          <option value="default">{t.sortDefault}</option>
+          <option value="price-asc">{t.sortAsc}</option>
+          <option value="price-desc">{t.sortDesc}</option>
+          <option value="rating">{t.sortRating}</option>
         </select>
       </section>
 
@@ -178,7 +216,7 @@ export default function Home() {
               : "bg-white text-zinc-600 ring-1 ring-zinc-200 hover:bg-zinc-50"
           }`}
         >
-          Semua
+          {t.all}
         </button>
 
         {priceDropProducts.length > 0 && (
@@ -191,7 +229,7 @@ export default function Home() {
                 : "bg-rose-50 text-rose-700 ring-1 ring-rose-200 hover:bg-rose-100"
             }`}
           >
-            Turun harga ({priceDropProducts.length})
+            {t.priceDrops} ({priceDropProducts.length})
           </button>
         )}
 
@@ -233,16 +271,14 @@ export default function Home() {
         </div>
       ) : filteredProducts.length === 0 ? (
         <div className="rounded-lg border border-zinc-200 bg-white p-8 text-left">
-          <p className="text-sm font-medium text-zinc-700">
-            Tidak ada produk yang cocok dengan filter saat ini.
-          </p>
+          <p className="text-sm font-medium text-zinc-700">{t.empty}</p>
           {hasActiveFilters && (
             <button
               type="button"
               onClick={resetFilters}
               className="mt-3 cursor-pointer rounded-lg bg-brand px-4 py-2 text-xs font-semibold text-brand-ink transition hover:bg-brand-hover"
             >
-              Reset filter
+              {t.reset}
             </button>
           )}
         </div>

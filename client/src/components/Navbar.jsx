@@ -3,6 +3,7 @@ import { Link, NavLink, useNavigate } from "react-router-dom";
 import { useCart } from "../context/CartContext";
 import { useCompare } from "../context/CompareContext";
 import { useAuth } from "../context/AuthContext";
+import { useLanguage } from "../context/LanguageContext";
 import { useToast } from "../context/ToastContext";
 import {
   FaBalanceScale,
@@ -21,9 +22,37 @@ export default function Navbar() {
   const { totalItems } = useCart();
   const { compareItems } = useCompare();
   const { user, isAuthenticated, logout } = useAuth();
+  const { lang } = useLanguage();
   const { showToast } = useToast();
   const navigate = useNavigate();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const labels =
+    lang === "en"
+      ? {
+          products: "Products",
+          compare: "Compare",
+          budget: "Budget bundle",
+          wanted: "Wanted board",
+          history: "History",
+          cart: "Cart",
+          account: "My account",
+          logout: "Sign out",
+          login: "Sign in / Register",
+          logoutToast: "Signed out successfully.",
+        }
+      : {
+          products: "Produk",
+          compare: "Bandingkan",
+          budget: "Paket budget",
+          wanted: "Papan dicari",
+          history: "Riwayat",
+          cart: "Keranjang",
+          account: "Akun saya",
+          logout: "Keluar",
+          login: "Masuk / Daftar",
+          logoutToast: "Berhasil keluar dari akun.",
+        };
 
   const navLinkClass = ({ isActive }) =>
     `relative flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm font-medium transition-colors ${
@@ -44,7 +73,7 @@ export default function Navbar() {
   const handleLogout = async () => {
     closeMobileMenu();
     await logout();
-    showToast("Berhasil keluar dari akun.", "info");
+    showToast(labels.logoutToast, "info");
     navigate("/papan-dicari");
   };
 
@@ -60,19 +89,19 @@ export default function Navbar() {
             Toco
           </span>
           <span className="text-base font-bold tracking-tight text-zinc-900">
-            TOCO.ID
+            toco.id
           </span>
         </Link>
 
         {/* Desktop Navigation */}
         <nav className="hidden items-center gap-1.5 md:flex">
           <NavLink to="/" end className={navLinkClass}>
-            <span>Produk</span>
+            <span>{labels.products}</span>
           </NavLink>
 
           <NavLink to="/compare" className={navLinkClass}>
             <FaBalanceScale className="text-xs" />
-            <span>Bandingkan</span>
+            <span>{labels.compare}</span>
             {compareItems.length > 0 && (
               <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-rose-600 px-1 text-[11px] font-bold text-white tabular-nums">
                 {compareItems.length}
@@ -80,24 +109,24 @@ export default function Navbar() {
             )}
           </NavLink>
 
-          <NavLink to="/paket" aria-label="Paket Budget" className={navLinkClass}>
+          <NavLink to="/paket" aria-label={labels.budget} className={navLinkClass}>
             <FaWallet className="text-xs" />
-            <span>Paket budget</span>
+            <span>{labels.budget}</span>
           </NavLink>
 
           <NavLink to="/papan-dicari" className={navLinkClass}>
             <FaBullhorn className="text-xs" />
-            <span>Papan dicari</span>
+            <span>{labels.wanted}</span>
           </NavLink>
 
           <NavLink to="/riwayat" className={navLinkClass}>
             <FaHistory className="text-xs" />
-            <span>Riwayat</span>
+            <span>{labels.history}</span>
           </NavLink>
 
           <NavLink
             to="/cart"
-            aria-label="Keranjang Belanja"
+            aria-label={labels.cart}
             className={({ isActive }) =>
               `relative flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm font-medium transition-colors ${
                 isActive
@@ -107,7 +136,7 @@ export default function Navbar() {
             }
           >
             <FaShoppingCart className="text-xs" />
-            <span className="hidden lg:inline">Keranjang</span>
+            <span className="hidden lg:inline">{labels.cart}</span>
             {totalItems > 0 && (
               <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-rose-600 px-1 text-[11px] font-bold text-white tabular-nums">
                 {totalItems}
@@ -121,7 +150,7 @@ export default function Navbar() {
                 <NavLink to="/akun" className={navLinkClass}>
                   <FaUserCircle className="text-sm" />
                   <span className="max-w-28 truncate">
-                    {user?.full_name || "Akun saya"}
+                    {user?.full_name || labels.account}
                   </span>
                   <span
                     className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold uppercase ${
@@ -136,11 +165,11 @@ export default function Navbar() {
                 <button
                   type="button"
                   onClick={handleLogout}
-                  title="Keluar"
+                  title={labels.logout}
                   className="flex cursor-pointer items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-2.5 py-1.5 text-sm font-medium text-zinc-700 transition hover:bg-zinc-100"
                 >
                   <FaSignOutAlt className="text-xs" />
-                  <span>Keluar</span>
+                  <span>{labels.logout}</span>
                 </button>
               </>
             ) : (
@@ -155,7 +184,7 @@ export default function Navbar() {
                 }
               >
                 <FaSignInAlt className="text-xs" />
-                <span>Masuk / Daftar</span>
+                <span>{labels.login}</span>
               </NavLink>
             )}
           </div>
@@ -212,7 +241,7 @@ export default function Navbar() {
               onClick={closeMobileMenu}
               className={mobileNavLinkClass}
             >
-              <span>Produk</span>
+              <span>{labels.products}</span>
             </NavLink>
 
             <NavLink
@@ -222,7 +251,7 @@ export default function Navbar() {
             >
               <span className="flex items-center gap-2">
                 <FaBalanceScale className="text-xs" />
-                Bandingkan
+                {labels.compare}
               </span>
               {compareItems.length > 0 && (
                 <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-rose-600 px-1.5 text-xs font-bold text-white tabular-nums">
@@ -238,7 +267,7 @@ export default function Navbar() {
             >
               <span className="flex items-center gap-2">
                 <FaWallet className="text-xs" />
-                Paket budget
+                {labels.budget}
               </span>
             </NavLink>
 
@@ -249,7 +278,7 @@ export default function Navbar() {
             >
               <span className="flex items-center gap-2">
                 <FaBullhorn className="text-xs" />
-                Papan dicari
+                {labels.wanted}
               </span>
             </NavLink>
 
@@ -260,7 +289,7 @@ export default function Navbar() {
             >
               <span className="flex items-center gap-2">
                 <FaHistory className="text-xs" />
-                Riwayat
+                {labels.history}
               </span>
             </NavLink>
           </div>
@@ -276,7 +305,7 @@ export default function Navbar() {
                   <span className="flex items-center gap-2">
                     <FaUserCircle className="text-sm" />
                     <span className="truncate">
-                      {user?.full_name || "Akun saya"}
+                      {user?.full_name || labels.account}
                     </span>
                   </span>
                   <span
@@ -295,7 +324,7 @@ export default function Navbar() {
                   className="flex w-full cursor-pointer items-center gap-2 rounded-lg border border-zinc-200 bg-white px-3 py-2.5 text-left text-sm font-medium text-zinc-700 transition hover:bg-zinc-100"
                 >
                   <FaSignOutAlt className="text-xs" />
-                  <span>Keluar</span>
+                  <span>{labels.logout}</span>
                 </button>
               </div>
             ) : (
@@ -305,7 +334,7 @@ export default function Navbar() {
                 className="flex w-full items-center justify-center gap-2 rounded-lg bg-brand px-3 py-2.5 text-sm font-semibold text-brand-ink transition-colors hover:bg-brand-hover"
               >
                 <FaSignInAlt className="text-xs" />
-                <span>Masuk / Daftar</span>
+                <span>{labels.login}</span>
               </NavLink>
             )}
           </div>
